@@ -14,6 +14,7 @@ The dashboards of the experiments are published at https://pabloitu.github.io/cs
 | `relm` | RELM models, prospective 2011-2020, M4.95+ (time-independent, gridded) | HKJ, NEOKINEMA |
 | `nz-ti` | New Zealand long-term models, 2011-2020, M4.95+ (time-independent, gridded) | PPE, SUP |
 | `california-td` | California next-day forecasts, Jan-Mar 2017, M3.95+ (time-dependent, gridded; forecasts from Zenodo 10.5281/zenodo.15076187 via `convert.py`) | ETAS_DR, ETASSYN_DR, GSF_ANISO, JANUS_TV |
+| ESHM20 | ESHM13 and ESHM20 source models, Europe 2015-2022, M4.9+ (time-independent, gridded); lives in [pabloitu/testing_eshm20](https://github.com/pabloitu/testing_eshm20), dashboard on its own Pages site | 24 branches |
 
 ## Run
 
