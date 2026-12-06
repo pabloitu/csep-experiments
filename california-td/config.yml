@@ -22,3 +22,12 @@ run_dir: results
 run_mode: parallel
 concurrent_tasks: 12
 executor: processes
+
+postprocess:
+  dashboard:
+    logos:
+      - {path: ../logos/geoinquire_logo.png, alt: Geo-INQUIRE}
+      - {path: ../logos/gfz_logo.png, alt: GFZ}
+      - {path: ../logos/ethz_logo.png, alt: ETH Zurich}
+      - {path: ../logos/efehr_logo.png, alt: EFEHR}
+      - {path: ../logos/csep_logo.png, alt: CSEP, url: "https://cseptesting.org"}
