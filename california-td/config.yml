@@ -1,4 +1,6 @@
 name: California next-day forecasts, January to March 2017 (preliminary)
+floatcsep_version: v0.6.1
+pycsep_version: v0.8.2
 
 time_config:
   start_date: 2017-01-01T00:00:00

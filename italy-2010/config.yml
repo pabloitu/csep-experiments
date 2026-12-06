@@ -1,4 +1,6 @@
 name: Italy 2010 ten-year forecasting experiment
+floatcsep_version: v0.6.1
+pycsep_version: v0.8.2
 doi: 10.5281/zenodo.10790211
 
 time_config:

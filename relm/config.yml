@@ -1,4 +1,6 @@
 name: RELM models, prospective evaluation 2011-2020
+floatcsep_version: v0.6.1
+pycsep_version: v0.8.2
 
 time_config:
   start_date: 2011-01-01T00:00:00

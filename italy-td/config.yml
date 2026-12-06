@@ -1,4 +1,6 @@
 name: Italy time-dependent experiment, Emilia 2012 sequence (preliminary)
+floatcsep_version: v0.6.1
+pycsep_version: v0.8.2
 
 time_config:
   start_date: 2012-05-01T00:00:00
