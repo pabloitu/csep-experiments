@@ -12,26 +12,26 @@
 }
 
 :root {
-  --bg: #f4f6f9;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #eaeef4;
-  --line: #d6dce6;
-  --line-2: #c0c9d6;
-  --ink: #0f172a;
-  --ink-2: #4b5768;
-  --ink-3: #5f6a7b;
-  --accent: #0f9b8e;
-  --accent-ink: #0b6f66;
-  --accent-soft: rgba(15, 155, 142, 0.12);
+  --surface-2: #eef2f5;
+  --line: #d5dde4;
+  --line-2: #b9c5d0;
+  --ink: #14263a;
+  --ink-2: #4a5866;
+  --ink-3: #5a6876;
+  --accent: #c9970f;
+  --accent-ink: #2b6a98;
+  --accent-soft: rgba(201, 151, 15, 0.16);
   --good: #0a7a35;
   --bad: #d03b3b;
   --warn: #c98500;
-  --grid: #e3e8ef;
-  --focus: #2a78d6;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --radius: 6px;
+  --grid: #e6ebf0;
+  --focus: #c9970f;
+  --shadow: none;
+  --radius: 0;
   --s1: var(--series-1);
-  --series-1: #2a78d6;
+  --series-1: #2b6a98;
   --series-2: #eb6834;
   --series-3: #1baf7a;
   --series-4: #eda100;
@@ -46,6 +46,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+  --radius: 6px;
     --bg: #020617;
     --surface: #0b1120;
     --surface-2: #131c30;
@@ -77,6 +78,7 @@
   }
 }
 :root[data-theme="dark"] {
+  --radius: 6px;
   --bg: #020617;
   --surface: #0b1120;
   --surface-2: #131c30;
@@ -107,27 +109,7 @@
   color-scheme: dark;
 }
 
-:root[data-theme="csep"] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #eef2f5;
-  --line: #d5dde4;
-  --line-2: #b9c5d0;
-  --ink: #14263a;
-  --ink-2: #4a5866;
-  --ink-3: #5a6876;
-  --accent: #c9970f;
-  --accent-ink: #2b6a98;
-  --accent-soft: rgba(201, 151, 15, 0.16);
-  --grid: #e6ebf0;
-  --focus: #c9970f;
-  --shadow: none;
-  --radius: 0;
-  --series-1: #2b6a98;
-  color-scheme: light;
-}
 :root[data-embed] .topbar, :root[data-embed] .footer { display: none; }
-:root[data-theme="csep"] .panel { border-radius: 0; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -403,7 +385,7 @@ details.section > .body { padding: 0 14px 12px; }
 body { font-size: 14.5px; }
 .page { gap: var(--gap); padding-top: 18px; }
 .stack { gap: var(--gap); }
-.panel { border-radius: 8px; }
+.panel { border-radius: var(--radius); }
 .panel-head { padding: 12px 16px; min-height: 48px; }
 .panel-head h2 { font-size: 15px; }
 .panel-head .sub { font-size: 12.5px; }
