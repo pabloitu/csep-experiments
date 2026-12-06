@@ -1,10 +1,4 @@
 @font-face {
-  font-family: "Newsreader";
-  src: url("../fonts/Newsreader.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
-@font-face {
   font-family: "Source Sans 3";
   src: url("../fonts/SourceSans3.woff2") format("woff2");
   font-weight: 200 900;
@@ -142,7 +136,6 @@ button, select, input { font: inherit; color: inherit; }
   max-width: 1440px; margin: 0 auto; padding: 0 20px;
   height: 56px; display: flex; align-items: center; gap: 20px;
 }
-h1, h2, h3, .brand .exp-name { font-family: "Newsreader", Georgia, serif; font-weight: 600; }
 code, .doi, .badge-label, .colorbar, .readout, .stepper, .drange, .legend, .status, .note, .props dd, table.data, .mini, .cell-tip { font-family: "Source Code Pro", ui-monospace, monospace; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand img { height: 26px; width: auto; }
