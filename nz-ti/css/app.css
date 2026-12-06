@@ -136,7 +136,8 @@ button, select, input { font: inherit; color: inherit; }
   max-width: 1440px; margin: 0 auto; padding: 0 20px;
   height: 56px; display: flex; align-items: center; gap: 20px;
 }
-code, .doi, .badge-label, .colorbar, .readout, .stepper, .drange, .legend, .status, .note, .props dd, table.data, .mini, .cell-tip { font-family: "Source Code Pro", ui-monospace, monospace; }
+code, .doi, .badge-label, .readout, .stepper, .drange, .cell-tip, table.data td { font-family: "Source Code Pro", ui-monospace, monospace; }
+code { font-size: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand img { height: 26px; width: auto; }
 .brand .exp-name {
@@ -271,10 +272,10 @@ table.data tbody tr.selected { background: var(--accent-soft); }
 .table-scroll { overflow: auto; max-height: 360px; }
 
 /* definition lists */
-.props { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13px; }
+.props { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13px; align-items: baseline; }
 .props dt { color: var(--ink-2); }
 .props dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.props dd code { font-size: 12px; background: var(--surface-2); padding: 1px 5px; border-radius: 3px; }
+.props dd code { display: block; }
 details.section { border-bottom: 1px solid var(--line); }
 details.section:last-child { border-bottom: 0; }
 details.section > summary {
