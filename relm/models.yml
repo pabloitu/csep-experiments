@@ -1,0 +1,8 @@
+# M4.95+ forecasts of the RELM models covering the whole testing region, 5-year rates (the Italy files of the same record are exactly half the 10-year Italy 2010 forecasts)
+# (Zenodo 10.5281/zenodo.7086053). EBEL-C and PI mask part of the region, GEAR1 file uses another format: not included yet
+- HKJ:
+    path: models/helmstetter_et_al.hkj.aftershock-fromXML.dat
+    forecast_unit: 5
+- NEOKINEMA:
+    path: models/bird_liu.neokinema-fromXML.dat
+    forecast_unit: 5

@@ -4,3 +4,4 @@
 */run.log
 site/
 italy-2010/models/*.xml
+relm/models/*.dat

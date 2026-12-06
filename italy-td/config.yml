@@ -1,4 +1,4 @@
-name: Italy time-dependent experiment, Emilia 2012 sequence
+name: Italy time-dependent experiment, Emilia 2012 sequence (preliminary)
 
 time_config:
   start_date: 2012-05-01T00:00:00
@@ -22,6 +22,7 @@ test_config: tests.yml
 run_dir: results
 run_mode: parallel
 concurrent_tasks: 12
+executor: processes
 
 postprocess:
   plot_catalog: True
