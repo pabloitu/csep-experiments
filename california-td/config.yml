@@ -1,0 +1,24 @@
+name: California next-day forecasts, January to March 2017 (preliminary)
+
+time_config:
+  start_date: 2017-01-01T00:00:00
+  end_date: 2017-04-01T00:00:00
+  horizon: 1days
+  exp_class: td
+
+region_config:
+  region: california_relm_region
+  mag_min: 3.95
+  mag_max: 8.95
+  mag_bin: 0.1
+  depth_min: 0
+  depth_max: 30
+
+# ComCat M3.95+, fetched once with pycsep (query_comcat in processes mode crashes the workers)
+catalog: catalog.json
+model_config: models.yml
+test_config: tests.yml
+run_dir: results
+run_mode: parallel
+concurrent_tasks: 12
+executor: processes

@@ -1,0 +1,13 @@
+- Poisson N-test:
+    func: poisson_evaluations.number_test
+    plot_func: plot_consistency_test
+- Poisson S-test:
+    func: poisson_evaluations.spatial_test
+    plot_func: plot_consistency_test
+    plot_kwargs:
+      one_sided_lower: True
+- Poisson M-test:
+    func: poisson_evaluations.magnitude_test
+    plot_func: plot_consistency_test
+    plot_kwargs:
+      one_sided_lower: True

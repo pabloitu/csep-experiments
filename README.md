@@ -13,6 +13,7 @@ The dashboards of the experiments are published at https://pabloitu.github.io/cs
 | `italy-2010` | Italy 2010 ten-year experiment (time-independent, gridded) | 19 models of Schorlemmer et al. (2010) |
 | `relm` | RELM models, prospective 2011-2020, M4.95+ (time-independent, gridded) | HKJ, NEOKINEMA |
 | `nz-ti` | New Zealand long-term models, 2011-2020, M4.95+ (time-independent, gridded) | PPE, SUP |
+| `california-td` | California next-day forecasts, Jan-Mar 2017, M3.95+ (time-dependent, gridded; forecasts from Zenodo 10.5281/zenodo.15076187 via `convert.py`) | ETAS_DR, ETASSYN_DR, GSF_ANISO, JANUS_TV |
 
 ## Run
 

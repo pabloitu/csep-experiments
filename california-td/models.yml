@@ -1,0 +1,26 @@
+# daily forecasts from the next-day database for California (Zenodo 10.5281/zenodo.15076187),
+# written by convert.py; days a model did not submit have no file
+- ETAS_DR:
+    path: models/ETAS_DR
+    class: td
+    forecast_type: gridded
+    fmt: dat
+    forecast_unit: 1
+- ETASSYN_DR:
+    path: models/ETASSYN_DR
+    class: td
+    forecast_type: gridded
+    fmt: dat
+    forecast_unit: 1
+- GSF_ANISO:
+    path: models/GSF_ANISO
+    class: td
+    forecast_type: gridded
+    fmt: dat
+    forecast_unit: 1
+- JANUS_TV:
+    path: models/JANUS_TV
+    class: td
+    forecast_type: gridded
+    fmt: dat
+    forecast_unit: 1
