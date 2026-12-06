@@ -5,3 +5,4 @@
 site/
 italy-2010/models/*.xml
 relm/models/*.dat
+nz-ti/models/*.dat

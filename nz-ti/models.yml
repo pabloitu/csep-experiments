@@ -1,0 +1,7 @@
+# M4.95+ 5-year rate forecasts of the NZ testing centre (Zenodo 10.5281/zenodo.7086053)
+- PPE:
+    path: models/nz5yrppe_c.dat
+    forecast_unit: 5
+- SUP:
+    path: models/nz5yrsup_c.dat
+    forecast_unit: 5

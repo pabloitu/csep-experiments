@@ -1,0 +1,18 @@
+name: New Zealand long-term models, 2011-2020 (preliminary)
+
+time_config:
+  start_date: 2011-01-01T00:00:00
+  end_date: 2021-01-01T00:00:00
+
+region_config:
+  region: nz_csep_region
+  mag_min: 4.95
+  mag_max: 8.95
+  mag_bin: 0.1
+  depth_min: 0
+  depth_max: 40
+
+catalog: query_gns
+model_config: models.yml
+test_config: tests.yml
+run_dir: results
