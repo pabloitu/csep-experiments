@@ -1,13 +1,19 @@
 @font-face {
-  font-family: "Noto Sans";
-  src: url("../fonts/NotoSans-Regular.ttf") format("truetype");
-  font-weight: 400;
+  font-family: "Newsreader";
+  src: url("../fonts/Newsreader.woff2") format("woff2");
+  font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
-  font-family: "Noto Sans";
-  src: url("../fonts/NotoSans-Bold.ttf") format("truetype");
-  font-weight: 700;
+  font-family: "Source Sans 3";
+  src: url("../fonts/SourceSans3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("../fonts/SourceCodePro.woff2") format("woff2");
+  font-weight: 200 900;
   font-display: swap;
 }
 
@@ -112,7 +118,7 @@ html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
@@ -136,6 +142,8 @@ button, select, input { font: inherit; color: inherit; }
   max-width: 1440px; margin: 0 auto; padding: 0 20px;
   height: 56px; display: flex; align-items: center; gap: 20px;
 }
+h1, h2, h3, .brand .exp-name { font-family: "Newsreader", Georgia, serif; font-weight: 600; }
+code, .doi, .badge-label, .colorbar, .readout, .stepper, .drange, .legend, .status, .note, .props dd, table.data, .mini, .cell-tip { font-family: "Source Code Pro", ui-monospace, monospace; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand img { height: 26px; width: auto; }
 .brand .exp-name {
@@ -366,7 +374,7 @@ details.section > .body { padding: 0 14px 12px; }
 .fair .pill { display: inline-flex; flex-direction: column; align-items: center; min-width: 42px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); }
 .fair .pill b { font-size: 15px; }
 .fair .pill span { font-size: 11px; color: var(--ink-2); }
-.cite-box { width: 100%; min-height: 120px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink);
+.cite-box { width: 100%; min-height: 120px; font: 12px/1.45 "Source Code Pro", ui-monospace, monospace; color: var(--ink);
   background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; resize: vertical; }
 .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 .flow .n { font-size: 26px; font-weight: 700; line-height: 1.1; }
