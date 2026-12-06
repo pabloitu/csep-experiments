@@ -1,0 +1,6 @@
+*/results/
+*/models/*/forecasts/
+*/models/*/input/
+*/run.log
+site/
+italy-2010/models/*.xml

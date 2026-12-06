@@ -1,0 +1,28 @@
+name: Italy time-dependent experiment, Emilia 2012 sequence
+
+time_config:
+  start_date: 2012-05-01T00:00:00
+  end_date: 2012-08-09T00:00:00
+  horizon: 1days
+  exp_class: td
+
+region_config:
+  region: italy_csep_region
+  mag_min: 4.0
+  mag_max: 8.0
+  mag_bin: 0.1
+  depth_min: 0
+  depth_max: 30
+
+# ISIDe ML, CSEP ascii format
+catalog: data/iside_ml.csv
+
+model_config: models.yml
+test_config: tests.yml
+run_dir: results
+run_mode: parallel
+concurrent_tasks: 12
+
+postprocess:
+  plot_catalog: True
+  plot_forecasts: False

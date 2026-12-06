@@ -1,0 +1,20 @@
+# forecast collections: models/<name>/forecasts/<prefix>_<start>_<end>.csv
+# produced with the italy_v1 tags of each model (git.gfz-potsdam.de/csep/it_experiment/models)
+- vetas:
+    path: models/vetas
+    prefix: etas
+    class: td
+    forecast_unit: 1
+    n_sims: 100000
+- fletas:
+    path: models/fletas
+    prefix: fletas
+    class: td
+    forecast_unit: 1
+    n_sims: 100000
+- petai:
+    path: models/petai
+    prefix: petai
+    class: td
+    forecast_unit: 1
+    n_sims: 100000

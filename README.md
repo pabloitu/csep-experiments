@@ -1,0 +1,23 @@
+# csep-experiments
+
+CSEP forecasting experiments run with [floatCSEP](https://github.com/cseptesting/floatcsep) and
+[pyCSEP](https://github.com/cseptesting/pycsep), one folder per experiment. Each folder holds the
+experiment definition (config, models, tests, input data); forecasts are fetched from where they
+are published and results are rebuilt locally.
+
+The dashboards of the experiments are published at https://pabloitu.github.io/csep-experiments/
+
+| folder | experiment | forecasts |
+|---|---|---|
+| `italy-td` | Italy time-dependent, Emilia 2012 sequence (daily, catalog-based) | vetas, fletas, petai |
+| `italy-2010` | Italy 2010 ten-year experiment (time-independent, gridded) | 19 models of Schorlemmer et al. (2010) |
+
+## Run
+
+```bash
+pip install "floatcsep>=0.6.1"
+cd italy-td
+floatcsep run config.yml
+floatcsep export config.yml -o ../site/italy-td   # static dashboard
+floatcsep serve config.yml                         # or view it locally
+```
