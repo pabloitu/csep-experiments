@@ -1,0 +1,1476 @@
+2026-12-06 15:32:32 INFO - floatCSEP v0.6.0.post8 | Run
+2026-12-06 15:32:32 INFO - Initializing experiment from config.yml file
+2026-12-06 15:32:33 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:33 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:33 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:33 INFO - 	Time windows: 100
+2026-12-06 15:32:33 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:33 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:33 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:33 INFO - 	Catalog: data/iside_ml.csv
+2026-12-06 15:32:33 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:33 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:33 INFO - Staging models
+2026-12-06 15:32:33 INFO - Setting up experiment's tasks
+2026-12-06 15:32:33 INFO - [Engine] Running 1701 tasks in parallel (max_workers=16)
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+2026-12-06 15:32:35 INFO - Setting up experiment Italy time-dependent experiment, Emilia 2012 sequence (preliminary):
+2026-12-06 15:32:35 INFO - 	Start: 2012-05-01 00:00:00
+2026-12-06 15:32:35 INFO - 	End: 2012-08-09 00:00:00
+2026-12-06 15:32:35 INFO - 	Time windows: 100
+2026-12-06 15:32:35 INFO - 	Region: italy_csep_region
+2026-12-06 15:32:35 INFO - 	Magnitude range: [4.0, 8.0]
+2026-12-06 15:32:35 INFO - 	Experiment class: Time-Dependent
+2026-12-06 15:32:35 INFO - 	Catalog: /data/PyCharmProjects/csep-experiments/italy-td/data/iside_ml.csv
+2026-12-06 15:32:35 INFO - 	Models: ['vetas', 'fletas', 'petai']
+2026-12-06 15:32:35 INFO - 	Evaluations: ['Catalog_N-test', 'Catalog_S-test', 'Catalog_M-test', 'Catalog_L-test']
+2026-12-06 15:32:35 INFO - Reading models
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:32:41 INFO - [Catalog_L-test] vetas in 2012-05-25_2012-05-26: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:33:03 INFO - [Catalog_L-test] fletas in 2012-05-25_2012-05-26: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:33:14 INFO - [Catalog_L-test] petai in 2012-05-25_2012-05-26: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:33:17 INFO - [Catalog_L-test] vetas in 2012-06-01_2012-06-02: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:33:38 INFO - [Catalog_L-test] fletas in 2012-06-01_2012-06-02: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:33:47 INFO - [Catalog_L-test] petai in 2012-06-01_2012-06-02: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:34:05 INFO - [Catalog_L-test] vetas in 2012-06-04_2012-06-05: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:34:11 INFO - [Catalog_L-test] fletas in 2012-06-04_2012-06-05: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:34:15 INFO - [Catalog_L-test] petai in 2012-06-04_2012-06-05: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:12 INFO - [Catalog_L-test] fletas in 2012-06-17_2012-06-18: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:13 INFO - [Catalog_L-test] petai in 2012-06-17_2012-06-18: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:17 INFO - [Catalog_L-test] vetas in 2012-06-18_2012-06-19: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:25 INFO - [Catalog_L-test] fletas in 2012-06-18_2012-06-19: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:27 INFO - [Catalog_L-test] petai in 2012-06-18_2012-06-19: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:32 INFO - [Catalog_L-test] vetas in 2012-06-19_2012-06-20: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:37 INFO - [Catalog_L-test] fletas in 2012-06-19_2012-06-20: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:40 INFO - [Catalog_L-test] petai in 2012-06-19_2012-06-20: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:48 INFO - [Catalog_L-test] vetas in 2012-06-20_2012-06-21: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:53 INFO - [Catalog_L-test] fletas in 2012-06-20_2012-06-21: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:35:58 INFO - [Catalog_L-test] petai in 2012-06-20_2012-06-21: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:05 INFO - [Catalog_L-test] vetas in 2012-06-21_2012-06-22: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:07 INFO - [Catalog_L-test] fletas in 2012-06-21_2012-06-22: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:12 INFO - [Catalog_L-test] petai in 2012-06-21_2012-06-22: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:17 INFO - [Catalog_L-test] vetas in 2012-06-22_2012-06-23: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:21 INFO - [Catalog_L-test] fletas in 2012-06-22_2012-06-23: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:26 INFO - [Catalog_L-test] petai in 2012-06-22_2012-06-23: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:31 INFO - [Catalog_L-test] vetas in 2012-06-23_2012-06-24: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:38 INFO - [Catalog_L-test] fletas in 2012-06-23_2012-06-24: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:41 INFO - [Catalog_L-test] petai in 2012-06-23_2012-06-24: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:47 INFO - [Catalog_L-test] vetas in 2012-06-24_2012-06-25: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:52 INFO - [Catalog_L-test] fletas in 2012-06-24_2012-06-25: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:36:57 INFO - [Catalog_L-test] petai in 2012-06-24_2012-06-25: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:04 INFO - [Catalog_L-test] vetas in 2012-06-25_2012-06-26: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:09 INFO - [Catalog_L-test] fletas in 2012-06-25_2012-06-26: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:11 INFO - [Catalog_L-test] petai in 2012-06-25_2012-06-26: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:15 INFO - [Catalog_L-test] vetas in 2012-06-26_2012-06-27: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:19 INFO - [Catalog_L-test] fletas in 2012-06-26_2012-06-27: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:26 INFO - [Catalog_L-test] petai in 2012-06-26_2012-06-27: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:33 INFO - [Catalog_L-test] vetas in 2012-06-27_2012-06-28: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:36 INFO - [Catalog_L-test] fletas in 2012-06-27_2012-06-28: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:38 INFO - [Catalog_L-test] petai in 2012-06-27_2012-06-28: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:45 INFO - [Catalog_L-test] vetas in 2012-06-28_2012-06-29: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:52 INFO - [Catalog_L-test] fletas in 2012-06-28_2012-06-29: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:56 INFO - [Catalog_L-test] petai in 2012-06-28_2012-06-29: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:37:58 INFO - [Catalog_L-test] vetas in 2012-06-29_2012-06-30: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:02 INFO - [Catalog_L-test] fletas in 2012-06-29_2012-06-30: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:08 INFO - [Catalog_L-test] petai in 2012-06-29_2012-06-30: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:15 INFO - [Catalog_L-test] vetas in 2012-06-30_2012-07-01: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:19 INFO - [Catalog_L-test] fletas in 2012-06-30_2012-07-01: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:21 INFO - [Catalog_L-test] petai in 2012-06-30_2012-07-01: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:27 INFO - [Catalog_L-test] vetas in 2012-07-01_2012-07-02: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:32 INFO - [Catalog_L-test] fletas in 2012-07-01_2012-07-02: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:40 INFO - [Catalog_L-test] petai in 2012-07-01_2012-07-02: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:44 INFO - [Catalog_L-test] vetas in 2012-07-02_2012-07-03: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:50 INFO - [Catalog_L-test] fletas in 2012-07-02_2012-07-03: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:51 INFO - [Catalog_L-test] petai in 2012-07-02_2012-07-03: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:38:56 INFO - [Catalog_L-test] vetas in 2012-07-03_2012-07-04: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:03 INFO - [Catalog_L-test] fletas in 2012-07-03_2012-07-04: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:05 INFO - [Catalog_L-test] petai in 2012-07-03_2012-07-04: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:12 INFO - [Catalog_L-test] vetas in 2012-07-04_2012-07-05: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:15 INFO - [Catalog_L-test] fletas in 2012-07-04_2012-07-05: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:20 INFO - [Catalog_L-test] petai in 2012-07-04_2012-07-05: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:27 INFO - [Catalog_L-test] vetas in 2012-07-05_2012-07-06: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:30 INFO - [Catalog_L-test] fletas in 2012-07-05_2012-07-06: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:35 INFO - [Catalog_L-test] petai in 2012-07-05_2012-07-06: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:39 INFO - [Catalog_L-test] vetas in 2012-07-06_2012-07-07: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:42 INFO - [Catalog_L-test] fletas in 2012-07-06_2012-07-07: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:45 INFO - [Catalog_L-test] petai in 2012-07-06_2012-07-07: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:50 INFO - [Catalog_L-test] vetas in 2012-07-07_2012-07-08: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:39:56 INFO - [Catalog_L-test] fletas in 2012-07-07_2012-07-08: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:01 INFO - [Catalog_L-test] petai in 2012-07-07_2012-07-08: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:03 INFO - [Catalog_L-test] vetas in 2012-07-08_2012-07-09: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:07 INFO - [Catalog_L-test] fletas in 2012-07-08_2012-07-09: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:12 INFO - [Catalog_L-test] petai in 2012-07-08_2012-07-09: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:16 INFO - [Catalog_L-test] vetas in 2012-07-09_2012-07-10: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:22 INFO - [Catalog_L-test] fletas in 2012-07-09_2012-07-10: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:25 INFO - [Catalog_L-test] petai in 2012-07-09_2012-07-10: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:29 INFO - [Catalog_L-test] vetas in 2012-07-10_2012-07-11: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:36 INFO - [Catalog_L-test] fletas in 2012-07-10_2012-07-11: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:38 INFO - [Catalog_L-test] petai in 2012-07-10_2012-07-11: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:43 INFO - [Catalog_L-test] vetas in 2012-07-11_2012-07-12: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:47 INFO - [Catalog_L-test] fletas in 2012-07-11_2012-07-12: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:50 INFO - [Catalog_L-test] petai in 2012-07-11_2012-07-12: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:40:57 INFO - [Catalog_L-test] vetas in 2012-07-12_2012-07-13: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:00 INFO - [Catalog_L-test] fletas in 2012-07-12_2012-07-13: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:03 INFO - [Catalog_L-test] petai in 2012-07-12_2012-07-13: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:08 INFO - [Catalog_L-test] vetas in 2012-07-13_2012-07-14: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:11 INFO - [Catalog_L-test] fletas in 2012-07-13_2012-07-14: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:15 INFO - [Catalog_L-test] petai in 2012-07-13_2012-07-14: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:19 INFO - [Catalog_L-test] vetas in 2012-07-14_2012-07-15: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:24 INFO - [Catalog_L-test] fletas in 2012-07-14_2012-07-15: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:27 INFO - [Catalog_L-test] petai in 2012-07-14_2012-07-15: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:33 INFO - [Catalog_L-test] vetas in 2012-07-15_2012-07-16: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:36 INFO - [Catalog_L-test] fletas in 2012-07-15_2012-07-16: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:41 INFO - [Catalog_L-test] petai in 2012-07-15_2012-07-16: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:47 INFO - [Catalog_L-test] vetas in 2012-07-16_2012-07-17: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:50 INFO - [Catalog_L-test] fletas in 2012-07-16_2012-07-17: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:54 INFO - [Catalog_L-test] petai in 2012-07-16_2012-07-17: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:41:58 INFO - [Catalog_L-test] vetas in 2012-07-17_2012-07-18: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:05 INFO - [Catalog_L-test] fletas in 2012-07-17_2012-07-18: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:08 INFO - [Catalog_L-test] petai in 2012-07-17_2012-07-18: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:12 INFO - [Catalog_L-test] vetas in 2012-07-18_2012-07-19: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:16 INFO - [Catalog_L-test] fletas in 2012-07-18_2012-07-19: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:23 INFO - [Catalog_L-test] petai in 2012-07-18_2012-07-19: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:29 INFO - [Catalog_L-test] vetas in 2012-07-19_2012-07-20: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:32 INFO - [Catalog_L-test] fletas in 2012-07-19_2012-07-20: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:35 INFO - [Catalog_L-test] petai in 2012-07-19_2012-07-20: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:39 INFO - [Catalog_L-test] vetas in 2012-07-20_2012-07-21: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:44 INFO - [Catalog_L-test] fletas in 2012-07-20_2012-07-21: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:47 INFO - [Catalog_L-test] petai in 2012-07-20_2012-07-21: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:54 INFO - [Catalog_L-test] vetas in 2012-07-21_2012-07-22: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:57 INFO - [Catalog_L-test] fletas in 2012-07-21_2012-07-22: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:42:59 INFO - [Catalog_L-test] petai in 2012-07-21_2012-07-22: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:05 INFO - [Catalog_L-test] vetas in 2012-07-22_2012-07-23: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:08 INFO - [Catalog_L-test] fletas in 2012-07-22_2012-07-23: test not applicable
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:15 INFO - [Catalog_L-test] petai in 2012-07-22_2012-07-23: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:18 INFO - [Catalog_L-test] vetas in 2012-07-23_2012-07-24: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:20 INFO - [Catalog_L-test] fletas in 2012-07-23_2012-07-24: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:25 INFO - [Catalog_L-test] petai in 2012-07-23_2012-07-24: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:28 INFO - [Catalog_L-test] vetas in 2012-07-24_2012-07-25: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:36 INFO - [Catalog_L-test] fletas in 2012-07-24_2012-07-25: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:41 INFO - [Catalog_L-test] petai in 2012-07-24_2012-07-25: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:43 INFO - [Catalog_L-test] vetas in 2012-07-25_2012-07-26: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:49 INFO - [Catalog_L-test] fletas in 2012-07-25_2012-07-26: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:51 INFO - [Catalog_L-test] petai in 2012-07-25_2012-07-26: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:43:57 INFO - [Catalog_L-test] vetas in 2012-07-26_2012-07-27: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:05 INFO - [Catalog_L-test] fletas in 2012-07-26_2012-07-27: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:06 INFO - [Catalog_L-test] petai in 2012-07-26_2012-07-27: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:14 INFO - [Catalog_L-test] vetas in 2012-07-27_2012-07-28: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:17 INFO - [Catalog_L-test] fletas in 2012-07-27_2012-07-28: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:21 INFO - [Catalog_L-test] petai in 2012-07-27_2012-07-28: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:29 INFO - [Catalog_L-test] vetas in 2012-07-28_2012-07-29: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:31 INFO - [Catalog_L-test] fletas in 2012-07-28_2012-07-29: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:37 INFO - [Catalog_L-test] petai in 2012-07-28_2012-07-29: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:43 INFO - [Catalog_L-test] vetas in 2012-07-29_2012-07-30: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:48 INFO - [Catalog_L-test] fletas in 2012-07-29_2012-07-30: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:51 INFO - [Catalog_L-test] petai in 2012-07-29_2012-07-30: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:44:56 INFO - [Catalog_L-test] vetas in 2012-07-30_2012-07-31: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:00 INFO - [Catalog_L-test] fletas in 2012-07-30_2012-07-31: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:06 INFO - [Catalog_L-test] petai in 2012-07-30_2012-07-31: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:11 INFO - [Catalog_L-test] vetas in 2012-07-31_2012-08-01: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:15 INFO - [Catalog_L-test] fletas in 2012-07-31_2012-08-01: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:21 INFO - [Catalog_L-test] petai in 2012-07-31_2012-08-01: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:23 INFO - [Catalog_L-test] vetas in 2012-08-01_2012-08-02: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:29 INFO - [Catalog_L-test] fletas in 2012-08-01_2012-08-02: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:34 INFO - [Catalog_L-test] petai in 2012-08-01_2012-08-02: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:37 INFO - [Catalog_L-test] vetas in 2012-08-02_2012-08-03: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:41 INFO - [Catalog_L-test] fletas in 2012-08-02_2012-08-03: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:43 INFO - [Catalog_L-test] petai in 2012-08-02_2012-08-03: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:47 INFO - [Catalog_L-test] vetas in 2012-08-03_2012-08-04: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:55 INFO - [Catalog_L-test] fletas in 2012-08-03_2012-08-04: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:45:59 INFO - [Catalog_L-test] petai in 2012-08-03_2012-08-04: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:03 INFO - [Catalog_L-test] vetas in 2012-08-04_2012-08-05: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:07 INFO - [Catalog_L-test] fletas in 2012-08-04_2012-08-05: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:12 INFO - [Catalog_L-test] petai in 2012-08-04_2012-08-05: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:18 INFO - [Catalog_L-test] vetas in 2012-08-05_2012-08-06: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:22 INFO - [Catalog_L-test] fletas in 2012-08-05_2012-08-06: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:25 INFO - [Catalog_L-test] petai in 2012-08-05_2012-08-06: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:30 INFO - [Catalog_L-test] vetas in 2012-08-06_2012-08-07: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:34 INFO - [Catalog_L-test] fletas in 2012-08-06_2012-08-07: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:40 INFO - [Catalog_L-test] petai in 2012-08-06_2012-08-07: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:44 INFO - [Catalog_L-test] vetas in 2012-08-07_2012-08-08: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:47 INFO - [Catalog_L-test] fletas in 2012-08-07_2012-08-08: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:52 INFO - [Catalog_L-test] petai in 2012-08-07_2012-08-08: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:46:53 INFO - [Catalog_L-test] vetas in 2012-08-08_2012-08-09: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:47:02 INFO - [Catalog_L-test] fletas in 2012-08-08_2012-08-09: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:47:06 INFO - [Catalog_L-test] petai in 2012-08-08_2012-08-09: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Found -inf as the observed likelihood score. Assuming event(s) occurred in undersampled region of forecast.
+Recomputing with 0.0 events after removing 1.0 events.
+Skipping pseudo-likelihood based tests for because no events in observed catalog after correcting for under-sampling in forecast.
+2026-12-06 15:48:29 INFO - [Catalog_L-test] fletas in 2012-05-28_2012-05-29: test not applicable
+2026-12-06 15:48:34 INFO - [Engine] Calculation in parallel (max_workers=16) completed | Total time: 16m 1.70s | Tasks: 1701
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Found -inf as the observed likelihood score. Assuming event(s) occurred in undersampled region of forecast.
+Recomputing with 0.0 events after removing 1.0 events.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+Spatial test not-invalid because no events in observed catalog.
+2026-12-06 15:48:35 INFO - Plotting catalogs
+2026-12-06 15:48:38 INFO - Plotting evaluation results
+2026-12-06 15:48:38 INFO - Plotting results for test 'Catalog_N-test'
+2026-12-06 15:51:09 INFO - Plotting results for test 'Catalog_S-test'
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+2026-12-06 15:51:35 INFO - Plotting results for test 'Catalog_M-test'
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+Evaluation not valid for forecast petai, index 0. Skipping
+Evaluation not valid for forecast fletas, index 1. Skipping
+Evaluation not valid for forecast vetas, index 2. Skipping
+2026-12-06 15:52:03 INFO - Plotting results for test 'Catalog_L-test'
+2026-12-06 15:52:05 INFO - Saving Markdown report into /data/PyCharmProjects/csep-experiments/italy-td/results/report.md
+2026-12-06 15:52:05 INFO - Saving PDF report into /data/PyCharmProjects/csep-experiments/italy-td/results/report.pdf
+2026-12-06 15:52:05 INFO - Step 2 - Fetching and parsing CSS - CSS string
+2026-12-06 15:52:05 INFO - Step 2 - Fetching and parsing CSS - CSS string
+2026-12-06 15:52:05 INFO - Step 2 - Fetching and parsing CSS - CSS string
+2026-12-06 15:52:05 INFO - Step 1 - Fetching and parsing HTML - HTML string
+2026-12-06 15:52:05 INFO - Step 2 - Fetching and parsing CSS - CSS string
+2026-12-06 15:52:05 INFO - Step 3 - Applying CSS
+2026-12-06 15:52:05 INFO - Step 4 - Creating formatting structure
+2026-12-06 15:52:05 ERROR - Failed to load image at 'file:///data/PyCharmProjects/csep-experiments/italy-td/results/2012-08-08_2012-08-09/figures/Catalog_L-test.png': URLError: <urlopen error [Errno 2] No such file or directory: '/data/PyCharmProjects/csep-experiments/italy-td/results/2012-08-08_2012-08-09/figures/Catalog_L-test.png'>
+2026-12-06 15:52:05 INFO - Step 5 - Creating layout - Page 1
+2026-12-06 15:52:05 INFO - Step 5 - Creating layout - Page 2
+2026-12-06 15:52:05 INFO - Step 5 - Creating layout - Page 3
+2026-12-06 15:52:05 INFO - Step 5 - Creating layout - Page 4
+2026-12-06 15:52:06 INFO - Step 5 - Creating layout - Page 5
+2026-12-06 15:52:06 INFO - Step 6 - Creating PDF
+2026-12-06 15:52:06 INFO - Step 7 - Adding PDF metadata
+2026-12-06 15:52:07 INFO - Creating reproducibility config file
+2026-12-06 15:52:07 INFO - Finalized

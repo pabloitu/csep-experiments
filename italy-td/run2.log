@@ -592,3 +592,14 @@ Spatial test not-invalid because no events in observed catalog.
 Cannot perform magnitude test when observed event count is zero.
 Skipping pseudolikelihood test because no events in observed catalog.
 2026-12-06 15:08:45 INFO - [Catalog_L-test] vetas in 2012-06-16_2012-06-17: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:08:55 INFO - [Catalog_L-test] fletas in 2012-06-16_2012-06-17: test not applicable
+Spatial test not-invalid because no events in observed catalog.
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:09:06 INFO - [Catalog_L-test] petai in 2012-06-16_2012-06-17: test not applicable
+Cannot perform magnitude test when observed event count is zero.
+Skipping pseudolikelihood test because no events in observed catalog.
+2026-12-06 15:09:08 INFO - [Catalog_L-test] vetas in 2012-06-17_2012-06-18: test not applicable
