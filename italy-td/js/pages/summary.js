@@ -103,7 +103,7 @@ function numberBlock(root, m, sm, t, models, charts) {
         grid: { ...c.grid, left: 64, top: 36, bottom: 40 },
         tooltip: { ...c.tooltip, trigger: "item", formatter: (p) => { const [x, lo, hi, me, bad, i] = p.data; const y = ys[Math.round(x)]; return `<b>${names[i]}</b> ${y}<br>observed ${sm.n.obs_year[y]}<br>forecast ${me} [${lo}, ${hi}]${bad ? "<br>rejected" : ""}`; } },
         xAxis: [axis({ type: "value", min: -0.5, max: ys.length - 0.5, show: false }), axis({ type: "category", data: ys, position: "bottom", axisPointer: { show: false } })],
-        yAxis: axis({ type: "log", min: 1, nameLocation: "middle", nameGap: 46, name: "events per year" }),
+        yAxis: axis({ type: "log", min: 1, axisLine: { show: false }, nameLocation: "middle", nameGap: 46, name: "events per year" }),
         series: [
           ...names.map((x, i) => ({ name: x, type: "custom", itemStyle: { color: col(m, x) }, data: data.filter((d) => d[5] === i), encode: { x: 0, y: [1, 2] },
             renderItem: (p, api) => {
@@ -183,7 +183,7 @@ function pairedBlock(root, m, sm, models, charts) {
       grid: { ...c.grid, left: 64, top: 36, bottom: 36 },
       tooltip: { ...c.tooltip, trigger: "item", formatter: (p) => { const [x, lo, hi, ig, j] = p.data; return `<b>${names[Math.round(x)]}</b>, ${periods[j]}<br>IG ${fmt.num(ig, 1)} [${fmt.num(lo, 1)}, ${fmt.num(hi, 1)}]`; } },
       xAxis: [axis({ type: "value", min: -0.5, max: names.length - 0.5, show: false }), axis({ type: "category", data: names, position: "bottom", axisPointer: { show: false } })],
-      yAxis: axis({ type: "value", nameLocation: "middle", nameGap: 46, name: `IG vs ${sm.ref} [nats]` }),
+      yAxis: axis({ type: "value", axisLine: { show: false }, nameLocation: "middle", nameGap: 46, name: `IG vs ${sm.ref} [nats]` }),
       series: [...series, { type: "line", data: [], markLine: { silent: true, symbol: "none", lineStyle: { color: css("--ink-3"), type: "dashed" }, label: { show: false }, data: [{ yAxis: 0 }] } }],
     }, true);
   };
