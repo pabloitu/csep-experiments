@@ -1,5 +1,6 @@
 import { el, panel, seg, select, field, fmt, getJSON, css, seriesColor, poissonPmf, poissonQuantiles, percentile, keep } from "../util.js";
 import { makeChart, disposeChart, chartNode, chrome, axis } from "../charts.js";
+import { summary } from "./summary.js";
 
 let charts = [], onTheme = null;
 
@@ -47,6 +48,11 @@ export async function render(root, ctx) {
   if (!tests.length) {
     root.append(el("div", { class: "empty span-12" }, "The results folder has no evaluation files yet."));
     return;
+  }
+  charts = [];
+  let sumDraw = null;
+  if (m.summary) {
+    try { sumDraw = await summary(root, m, charts); } catch (e) { console.warn("summary", e); }
   }
   const p = ctx.params || {};
   const td = m.experiment.exp_class === "Time-Dependent" && windows.length > 1;
@@ -97,7 +103,7 @@ export async function render(root, ctx) {
   mainPanel.append(legend);
 
   const main = makeChart(mainNode), detail = makeChart(detailNode);
-  charts = [main, detail];
+  charts.push(main, detail);
 
   function testInfoDraw() {
     const t = testOf();
@@ -419,7 +425,7 @@ export async function render(root, ctx) {
   }
   update();
 
-  onTheme = () => update();
+  onTheme = () => { update(); if (sumDraw) sumDraw(); };
   window.addEventListener("fc-theme", onTheme);
 }
 
