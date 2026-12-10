@@ -9,7 +9,7 @@ The dashboards of the experiments are published at https://pabloitu.github.io/cs
 
 | folder | experiment | forecasts |
 |---|---|---|
-| `italy-td` | Italy time-dependent, Emilia 2012 sequence (daily, catalog-based) | vetas, fletas, petai |
+| `italy-td` | Italy time-dependent, pseudo-prospective 2010-2021, M4+ (daily, catalog-based; preliminary) | vetas, fletas, petai, etes, inlabru_td, simpletas2_hom, simpletas2_nonhom |
 | `italy-2010` | Italy 2010 ten-year experiment (time-independent, gridded) | 19 models of Schorlemmer et al. (2010) |
 | `relm` | RELM models, prospective 2011-2020, M4.95+ (time-independent, gridded) | HKJ, NEOKINEMA |
 | `nz-ti` | New Zealand long-term models, 2011-2020, M4.95+ (time-independent, gridded) | PPE, SUP |
