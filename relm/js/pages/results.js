@@ -70,12 +70,13 @@ const QUANTILE = {
   lower: "δ2: probability under the forecast of a value at most as large as the observed one. Inconsistent if below α.",
 };
 
-// tail where a consistency test rejects: both for N-tests, the upper one for the catalog magnitude tests (their
-// statistic is a distance), the lower one otherwise. pyCSEP gives catalog tests both δ1 = P(X >= obs) and δ2 = P(X <= obs).
+// tail where a consistency test rejects: both for the N and MLL tests, the upper one for the catalog magnitude
+// tests built on square differences (Savran et al. 2020, Serafini et al. 2026), the lower one otherwise.
+// pyCSEP gives catalog tests both δ1 = P(X >= obs) and δ2 = P(X <= obs).
 function sideOf(t) {
   const f = (t && t.func) || "";
-  if (f.endsWith(".number_test")) return "two";
-  if (/catalog_evaluations\.(magnitude_test|resampled_magnitude_test|MLL_magnitude_test)$/.test(f)) return "upper";
+  if (/\.(number_test|MLL_magnitude_test)$/.test(f)) return "two";
+  if (/catalog_evaluations\.(magnitude_test|resampled_magnitude_test)$/.test(f)) return "upper";
   return "lower";
 }
 
