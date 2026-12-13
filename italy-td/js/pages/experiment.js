@@ -253,7 +253,7 @@ export async function render(root, ctx) {
       if (on(i)) continue;
       dots.addLayer(L.circleMarker([c.lat[i], c.lon[i]], {
         renderer: canvas, interactive: false, radius: 3 + Math.max(0, c.mag[i] - m0) * 2.2,
-        color: css("--surface"), weight: 1, fillColor: css("--ink"), fillOpacity: wi >= 0 ? 0.25 : 0.85,
+        color: css("--surface"), weight: 1, fillColor: css("--ink"), fillOpacity: wi >= 0 ? 0.55 : 0.85,
       }));
     }
     for (let i = 0; i < c.n; i++) {

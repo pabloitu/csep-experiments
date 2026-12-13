@@ -129,8 +129,8 @@ export async function render(root, ctx) {
       for (let i = 0; i < c.n; i++) {
         if (c.w[i].includes(state.win)) continue;
         markers.addLayer(L.circleMarker([c.lat[i], c.lon[i]], {
-          renderer: canvas, interactive: false, radius: 2 + Math.max(0, c.mag[i] - 4) * 1.5, stroke: false,
-          fillColor: css("--ink-3"), fillOpacity: 0.25,
+          renderer: canvas, interactive: false, radius: radius(c.mag[i]) * 0.8, color: css("--surface"), weight: 0.6,
+          fillColor: css("--ink-2"), fillOpacity: 0.6,
         }));
       }
     }
@@ -154,7 +154,7 @@ export async function render(root, ctx) {
     legend.replaceChildren(
       ...kinds().slice().reverse().map((k) => el("span", {}, swatch(color(k), "dot"),
         k === "testing" && state.win !== null ? "Testing catalog, this window" : `${LABEL[k]} catalog`)),
-      state.win !== null && kinds().includes("testing") ? el("span", {}, swatch(css("--ink-3"), "dot"), "Other windows") : null,
+      state.win !== null && kinds().includes("testing") ? el("span", {}, swatch(css("--ink-2"), "dot"), "Other windows") : null,
       el("span", {}, ticks.map((t) => el("i", {
         class: "swatch dot",
         style: { width: `${2 * radius(t)}px`, height: `${2 * radius(t)}px`, background: "none", border: `1px solid ${css("--ink-2")}` },
