@@ -61,7 +61,11 @@ export async function timebar(host, ctx, onPick) {
         btn("Event day ›", "Next day with events", () => nextEv(1))),
       readout, el("div", { class: "tb-fill" }), zoomSeg),
     node,
-    el("div", { class: "tb-note" }, "Bars: observed events per day (dark if M5.5+). Grey lines: the model's forecast number, median (dashed) and 95% upper bound; bars above it are more events than the model expected. Red: selected day, drag to move. Square-root scale."));
+    el("div", { class: "tb-note" },
+      el("span", {}, el("i", { class: "k bar" }), "Events per day"),
+      el("span", {}, el("i", { class: "k bar big" }), "M5.5+"),
+      el("span", {}, el("i", { class: "k line" }), "Forecast, 95% upper"),
+      el("span", {}, el("i", { class: "k line dash" }), "Forecast, median")));
   host.append(bar);
 
   const chart = makeChart(node);

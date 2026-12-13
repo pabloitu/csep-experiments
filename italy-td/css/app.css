@@ -385,4 +385,10 @@ html[data-timebar] .field:has(> .picker) { display: none; }
 .vdot.fail { background: var(--bad); }
 .vdot.na { border: 1px solid var(--line-2); }
 [hidden] { display: none !important; }
-.tb-note { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.tb-note { display: flex; gap: 16px; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+.tb-note span { display: inline-flex; align-items: center; gap: 5px; }
+.tb-note .k { display: inline-block; }
+.tb-note .k.bar { width: 4px; height: 10px; background: var(--accent); }
+.tb-note .k.bar.big { background: var(--ink); }
+.tb-note .k.line { width: 16px; border-top: 1.5px solid var(--ink-2); }
+.tb-note .k.line.dash { border-top-style: dashed; }
