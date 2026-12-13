@@ -7,10 +7,7 @@ import { makeChart, chrome, axis } from "./charts.js";
 export async function timebar(host, ctx, onPick) {
   const m = ctx.manifest, windows = m.time_windows;
   if (windows.length < 2 || !m.catalog || !m.catalog.file) return null;
-  const [cat, sm] = await Promise.all([
-    getJSON(m.catalog.file).then((c) => c.testing),
-    m.summary ? getJSON(m.summary).catch(() => null) : null,
-  ]);
+  const cat = (await getJSON(m.catalog.file)).testing;
   const counts = windows.map(() => 0), mmax = windows.map(() => 0);
   cat.w.forEach((ws, k) => ws.forEach((i) => { counts[i]++; mmax[i] = Math.max(mmax[i], cat.mag[k]); }));
   const evIdx = counts.map((n, i) => (n ? i : -1)).filter((i) => i >= 0);
@@ -37,16 +34,36 @@ export async function timebar(host, ctx, onPick) {
   };
   const readout = el("span", { class: "tb-readout" });
 
-  const seqs = (sm && sm.paired && sm.paired.sequences) || [];
-  const day = (s) => windows.findIndex((w) => w.start.slice(0, 10) >= s);
-  const ranges = [["all", "Full run", [0, windows.length - 1]]].concat(seqs.map(([a, b]) =>
-    [a, `Sequence ${a.slice(0, 4)}`, [Math.max(0, day(a) - 10), Math.min(windows.length - 1, day(b) + 10)]]));
-  let span = ctx.span = ranges[0][2];
-  const zoomSeg = seg(ranges.map(([k, label]) => [k, label]), "all", (k) => {
-    span = ctx.span = ranges.find((r) => r[0] === k)[2];
+  // sequences: days with 5+ events or an M5.5+ event, merged when less than 90 days apart,
+  // then grown over event days less than 15 days apart
+  const peaks = windows.map((w, i) => i).filter((i) => counts[i] >= 5 || mmax[i] >= 5.5);
+  const seqs = [];
+  for (const i of peaks) {
+    const g = seqs[seqs.length - 1];
+    if (g && i - g[1] <= 90) g[1] = i;
+    else seqs.push([i, i]);
+  }
+  for (const g of seqs) {
+    let k;
+    while ((k = evIdx.findLast((x) => x < g[0])) !== undefined && g[0] - k <= 15) g[0] = k;
+    while ((k = evIdx.find((x) => x > g[1])) !== undefined && k - g[1] <= 15) g[1] = k;
+  }
+  const years = seqs.map(([a]) => windows[a].start.slice(0, 4));
+  const ranges = seqs.map(([a, b], j) => [String(j),
+    years.filter((y) => y === years[j]).length > 1 ? windows[a].start.slice(0, 7) : years[j],
+    [Math.max(0, a - 10), Math.min(windows.length - 1, b + 10)]]);
+  const full = [0, windows.length - 1];
+  let span = ctx.span = full;
+  const setSpan = (r) => {
+    span = ctx.span = r;
     draw();
     window.dispatchEvent(new Event("fc-span"));
-  });
+  };
+  const seqSel = select(ranges.map(([k, label]) => [k, label]), "0", (k) => { zoomSeg.set("seq"); setSpan(ranges[+k][2]); });
+  seqSel.classList.add("tb-seq");
+  seqSel.setAttribute("aria-label", "Sequence");
+  const zoomSeg = seg(ranges.length ? [["all", "Full run"], ["seq", ranges.length > 1 ? "Sequences" : "Sequence"]] : [["all", "Full run"]],
+    "all", (k) => setSpan(k === "all" ? full : ranges[+seqSel.value][2]));
   zoomSeg.classList.add("small");
 
   const node = el("div", { class: "chart tb-chart" });
@@ -58,7 +75,7 @@ export async function timebar(host, ctx, onPick) {
         btn("‹", "Previous window", () => pick(cur() - 1)), winSel,
         btn("›", "Next window", () => pick(cur() + 1)),
         btn("»", "Next day with events", () => nextEv(1))),
-      readout, el("div", { class: "tb-fill" }), zoomSeg),
+      readout, el("div", { class: "tb-fill" }), el("div", { class: "tb-zoom" }, zoomSeg, ranges.length ? seqSel : null)),
     node);
   modelSel.classList.add("tb-model");
   modelSel.setAttribute("aria-label", "Model");

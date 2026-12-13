@@ -365,7 +365,9 @@ table.models tr.model-extra td { background: var(--surface-2); padding: 8px 16px
 .tb-row .btn { padding: 2px 8px; min-height: 30px; }
 .tb-row .seg.small button { min-height: 24px; }
 .tb-step select { font-family: "Source Code Pro", ui-monospace, monospace; font-size: 13px; }
-.tb-readout { font-size: 13px; color: var(--ink-2); min-width: 7.5em; font-variant-numeric: tabular-nums; }
+.tb-readout { font-size: 13px; color: var(--ink-2); min-width: 6.4em; font-variant-numeric: tabular-nums; }
+.tb-zoom { display: flex; align-items: center; gap: 4px; }
+.tb-seq { width: 6.5em; }
 .tb-fill { flex: 1; }
 .chart.tb-chart { height: 126px; cursor: pointer; }
 html[data-timebar] .picker { display: none; }
