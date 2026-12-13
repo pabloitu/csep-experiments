@@ -2,8 +2,8 @@ import { el, css, getJSON, select, seg, fmt } from "./util.js";
 import { makeChart, chrome, axis } from "./charts.js";
 
 // shared window and model for all pages of a time-dependent experiment: a strip of the
-// observed number of events per day against the chosen model's forecast number, and steppers
-// over days and event days
+// observed number of events per day against the chosen model's forecast mean and 95% range,
+// and steppers over days and event days
 export async function timebar(host, ctx, onPick) {
   const m = ctx.manifest, windows = m.time_windows;
   if (windows.length < 2 || !m.catalog || !m.catalog.file) return null;
@@ -29,7 +29,7 @@ export async function timebar(host, ctx, onPick) {
   };
 
   const modelSel = select(models.map((x) => [x.id, x.name]), ctx.model || models[0].id, (v) => pick(cur(), v));
-  const winSel = select(windows.map((w) => [w.id, w.label]), ctx.win, (v) => pick(wIdx[v]));
+  const winSel = select(windows.map((w) => [w.id, w.start.slice(0, 10)]), ctx.win, (v) => pick(wIdx[v]));
   const btn = (label, aria, fn) => el("button", { class: "btn", "aria-label": aria, onclick: fn }, label);
   const nextEv = (d) => {
     const i = cur(), j = d > 0 ? evIdx.find((x) => x > i) : [...evIdx].reverse().find((x) => x < i);
@@ -39,10 +39,8 @@ export async function timebar(host, ctx, onPick) {
 
   const seqs = (sm && sm.paired && sm.paired.sequences) || [];
   const day = (s) => windows.findIndex((w) => w.start.slice(0, 10) >= s);
-  const ranges = [["all", "Whole run", [0, windows.length - 1]]].concat(seqs.map(([a, b]) => {
-    const y0 = a.slice(0, 4), y1 = b.slice(0, 4);
-    return [a, `Sequence ${y0 === y1 ? y0 : y0 + "–" + y1.slice(2)}`, [Math.max(0, day(a) - 10), Math.min(windows.length - 1, day(b) + 10)]];
-  }));
+  const ranges = [["all", "Full run", [0, windows.length - 1]]].concat(seqs.map(([a, b]) =>
+    [a, `Sequence ${a.slice(0, 4)}`, [Math.max(0, day(a) - 10), Math.min(windows.length - 1, day(b) + 10)]]));
   let span = ctx.span = ranges[0][2];
   const zoomSeg = seg(ranges.map(([k, label]) => [k, label]), "all", (k) => {
     span = ctx.span = ranges.find((r) => r[0] === k)[2];
@@ -54,19 +52,17 @@ export async function timebar(host, ctx, onPick) {
   const node = el("div", { class: "chart tb-chart" });
   const bar = el("div", { class: "timebar" },
     el("div", { class: "tb-row" },
-      el("label", { class: "tb-field" }, el("span", {}, "Model"), modelSel),
+      modelSel,
       el("div", { class: "tb-step" },
-        btn("‹ Event day", "Previous day with events", () => nextEv(-1)),
+        btn("«", "Previous day with events", () => nextEv(-1)),
         btn("‹", "Previous window", () => pick(cur() - 1)), winSel,
         btn("›", "Next window", () => pick(cur() + 1)),
-        btn("Event day ›", "Next day with events", () => nextEv(1))),
+        btn("»", "Next day with events", () => nextEv(1))),
       readout, el("div", { class: "tb-fill" }), zoomSeg),
-    node,
-    el("div", { class: "tb-note" },
-      el("span", {}, el("i", { class: "k bar" }), "Events per day"),
-      el("span", {}, el("i", { class: "k bar big" }), "M5.5+"),
-      el("span", {}, el("i", { class: "k line" }), "Forecast, 95% upper"),
-      el("span", {}, el("i", { class: "k line dash" }), "Forecast, median")));
+    node);
+  modelSel.classList.add("tb-model");
+  modelSel.setAttribute("aria-label", "Model");
+  winSel.setAttribute("aria-label", "Time window start");
   host.append(bar);
 
   const chart = makeChart(node);
@@ -86,31 +82,38 @@ export async function timebar(host, ctx, onPick) {
     const a = span[0];
     const c = chrome(), acc = css("--accent"), red = css("--bad"), fcol = css("--link");
     const q = nq[ctx.model || models[0].id];
-    const top = Math.max(...cut(counts), ...(q ? cut(q).map((d) => (d ? d[6] : 0)) : [0]), 1);
-    const ticks = [0, 1, 5, 20, 50, 100, 200, 500].filter((t) => t <= top * 1.1);
+    const top = Math.max(...cut(counts), ...(q ? cut(q).map((d) => (d ? d.hi : 0)) : [0]), 1);
+    const ticks = [0, 1, 5, 10, 20, 50, 100, 200, 500].filter((t) => t <= top * 1.1);
     ytop = sq(top * 1.1);
     chart.setOption({
       ...c,
       animation: false,
-      grid: { left: 36, right: 12, top: 8, bottom: 22 },
+      grid: { left: 36, right: 12, top: 28, bottom: 22 },
+      legend: { top: 0, right: 8, itemWidth: 14, itemHeight: 8, itemGap: 12, selectedMode: false,
+        textStyle: { color: c.legend.textStyle.color, fontSize: 10.5 },
+        data: [{ name: "Events per day", icon: "rect" }, { name: "M5.5+", icon: "rect" },
+          ...(q ? [{ name: "Forecast mean", icon: "path://M0,0L0,0M0,3.4h14v1.6h-14zM0,8L0,8" }, { name: "95% range", icon: "rect" }] : [])] },
       tooltip: { ...c.tooltip, trigger: "axis", axisPointer: { type: "line", lineStyle: { color: css("--line-2") } }, formatter: (p) => {
         const i = p[0].dataIndex + a, d = q && q[i];
         return `${windows[i].label}<br>Observed: ${counts[i]} event${counts[i] === 1 ? "" : "s"}`
           + (counts[i] ? `, largest M${fmt.num(mmax[i], 1)}` : "")
-          + (d ? `<br>${name()} forecast: ${fmt.num(d[3], 0)}, 95% up to ${fmt.num(d[6], 0)}` : "");
+          + (d ? `<br>${name()} forecast: ${fmt.num(d.mean, 1)}, 95% range ${fmt.num(d.lo, 0)}–${fmt.num(d.hi, 0)}` : "");
       } },
       xAxis: { type: "category", data: cut(windows.map((w) => w.start.slice(0, 10))), ...axis(), axisLabel: { ...axis().axisLabel, fontSize: 10 } },
       yAxis: { type: "value", min: 0, max: ytop, splitLine: { show: false }, ...axis(),
         axisLabel: { ...axis().axisLabel, fontSize: 10, customValues: ticks.map(sq), formatter: (v) => fmt.num(v * v, 0) },
         axisTick: { show: true, customValues: ticks.map(sq) } },
       series: [
-        { id: "obs", type: "bar", data: cut(counts).map((n, i) => ({ value: sq(n), itemStyle: { color: mmax[i + a] >= 5.5 ? css("--ink") : acc } })),
+        { id: "obs", name: "Events per day", type: "bar", itemStyle: { color: acc }, data: cut(counts).map((n, i) => ({ value: sq(n), itemStyle: { color: mmax[i + a] >= 5.5 ? css("--ink") : acc } })),
           barMinWidth: 1, barCategoryGap: "10%", z: 2, markLine: {
             silent: true, symbol: "none", label: { show: false }, lineStyle: { color: red, width: 2, type: "solid", opacity: 0.9 }, data: [] } },
-        q ? { type: "line", step: "middle", data: cut(q).map((d) => (d ? sq(d[6]) : null)), showSymbol: false,
-          lineStyle: { width: 1.2, color: fcol }, silent: true, z: 3 } : null,
-        q ? { type: "line", step: "middle", data: cut(q).map((d) => (d ? sq(d[3]) : null)), showSymbol: false,
-          lineStyle: { width: 1, color: fcol, type: "dashed", opacity: 0.7 }, silent: true, z: 3 } : null,
+        { name: "M5.5+", type: "scatter", data: [], itemStyle: { color: css("--ink") }, silent: true },
+        q ? { type: "line", stack: "band", sampling: "max", data: cut(q).map((d) => (d ? sq(d.lo) : null)), showSymbol: false,
+          lineStyle: { opacity: 0 }, silent: true, z: 1 } : null,
+        q ? { name: "95% range", type: "line", stack: "band", sampling: "max", data: cut(q).map((d) => (d ? sq(d.hi) - sq(d.lo) : null)), showSymbol: false,
+          lineStyle: { opacity: 0 }, areaStyle: { color: fcol, opacity: 0.16 }, itemStyle: { color: fcol, opacity: 0.3 }, silent: true, z: 1 } : null,
+        q ? { name: "Forecast mean", type: "line", data: cut(q).map((d) => (d ? sq(d.mean) : null)), symbol: "none", sampling: "average",
+          lineStyle: { width: 1, color: fcol, opacity: 0.85 }, itemStyle: { color: fcol }, silent: true, z: 1 } : null,
         { id: "cursor", type: "scatter", data: [], symbolSize: 11, silent: true, z: 5, clip: false,
           itemStyle: { color: red, borderColor: acc, borderWidth: 2.5, opacity: 1 } },
       ].filter(Boolean),
@@ -153,7 +156,8 @@ export async function timebar(host, ctx, onPick) {
     getJSON(m.results.index).then((index) => {
       for (const r of index) {
         if (r.test !== nTest.id || !r.dist_q) continue;
-        (nq[r.model] ||= windows.map(() => null))[wIdx[r.window]] = r.dist_q;
+        const d = r.dist_q;
+        (nq[r.model] ||= windows.map(() => null))[wIdx[r.window]] = { lo: d[0], hi: d[6], mean: r.dist_mean ?? d[3] };
       }
       draw();
       sync();

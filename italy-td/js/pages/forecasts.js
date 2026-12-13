@@ -100,7 +100,7 @@ export async function render(root, ctx) {
   const right = el("div", { class: "span-8 stack" },
     panel("Forecast Map", el("div", {}, el("div", { class: "map-wrap" }, mapNode, tip),
       el("div", { class: "colorbar" }, el("span", {}, "log₁₀ rate per cell"), cbLo, cb, cbHi, note)), { flush: true }),
-    timeNode ? panel("Observed and Forecast Number of Events", timeNode, { tight: true, sub: "Per day, square-root scale. Lines: 95% upper bound, dashed: median. Click a model in the legend to compare." }) : null,
+    timeNode ? panel("Observed and Forecast Number of Events", timeNode, { tight: true, sub: "Per day, square-root scale. Lines: forecast mean, shaded: 95% range of the chosen model. Click a model in the legend to compare." }) : null,
     mags.length > 1 ? panel("Expected N(≥M) per Model", totalsNode, { tight: true }) : null);
   root.append(left, right);
 
@@ -281,32 +281,40 @@ export async function render(root, ctx) {
       }
     }
     const q = (x, i) => (full && ntest ? ntest[`${x.id}:${windows[i].id}`] : null);
+    const mean = (r) => (r && r.dist_q ? r.dist_mean ?? r.dist_q[3] : null);
+    const band = `${mod.name}, 95% range`, col = seriesColor(m.models.indexOf(mod));
     const series = m.models.map((x, j) => ({
-      name: x.name, type: "line", step: "middle", symbol: "none", silent: true, z: x.id === mod.id ? 5 : 3,
-      lineStyle: { width: x.id === mod.id ? 2 : 1, color: seriesColor(j), opacity: x.id === mod.id ? 1 : 0.55 },
+      name: x.name, type: "line", symbol: "none", sampling: "average", silent: true, z: x.id === mod.id ? 5 : 3,
+      lineStyle: { width: x.id === mod.id ? 1.8 : 1, color: seriesColor(j), opacity: x.id === mod.id ? 1 : 0.6 },
       itemStyle: { color: seriesColor(j) },
-      data: idx.map((i) => { const r = q(x, i); return r && r.dist_q ? sq(r.dist_q[6]) : null; }),
+      data: idx.map((i) => { const v = mean(q(x, i)); return v === null ? null : sq(v); }),
     }));
     series.push(
-      { name: `${mod.name}, median`, type: "line", step: "middle", symbol: "none", silent: true, z: 5,
-        lineStyle: { width: 1.5, type: "dashed", color: seriesColor(m.models.indexOf(mod)) },
-        itemStyle: { color: seriesColor(m.models.indexOf(mod)) },
-        data: idx.map((i) => { const r = q(mod, i); return r && r.dist_q ? sq(r.dist_q[3]) : null; }) },
-      { id: "obs", name: "Observed", type: "bar", barMinWidth: 1, barCategoryGap: "10%", z: 2,
+      { type: "line", stack: "band", sampling: "max", symbol: "none", silent: true, z: 1, lineStyle: { opacity: 0 },
+        data: idx.map((i) => { const r = q(mod, i); return r && r.dist_q ? sq(r.dist_q[0]) : null; }) },
+      { name: band, type: "line", stack: "band", sampling: "max", symbol: "none", silent: true, z: 1, lineStyle: { opacity: 0 },
+        areaStyle: { color: col, opacity: 0.15 }, itemStyle: { color: col, opacity: 0.3 },
+        data: idx.map((i) => { const r = q(mod, i); return r && r.dist_q ? sq(r.dist_q[6]) - sq(r.dist_q[0]) : null; }) },
+      { id: "obs", name: "Observed", type: "bar", barMinWidth: 1, barCategoryGap: "10%", z: 6,
         data: obs.map(sq), itemStyle: { color: css("--accent") },
         markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: css("--bad"), width: 2, type: "solid" }, data: cursor } },
     );
-    const topv = Math.max(1, ...obs, ...m.models.flatMap((x) => idx.map((i) => { const r = q(x, i); return r && r.dist_q ? r.dist_q[6] : 0; })));
+    const topv = Math.max(1, ...obs, ...m.models.flatMap((x) => idx.map((i) => mean(q(x, i)) || 0)),
+      ...idx.map((i) => { const r = q(mod, i); return r && r.dist_q ? r.dist_q[6] : 0; }));
     const ticks = [0, 1, 2, 5, 10, 20, 50, 100, 200, 500].filter((t) => t <= topv * 1.1);
     timeChart.setOption({
       ...c,
       animation: false,
-      legend: { ...c.legend, data: ["Observed", ...m.models.map((x) => x.name), `${mod.name}, median`],
+      legend: { ...c.legend, data: ["Observed", ...m.models.map((x) => x.name), { name: band, icon: "rect" }],
         selected: Object.fromEntries(m.models.map((x) => [x.name, x.id === mod.id])) },
       grid: { ...c.grid, left: 48, right: 20, top: 48, bottom: 40 },
-      tooltip: { ...c.tooltip, trigger: "axis", formatter: (ps) => `${windows[ps[0].dataIndex + a].label}<br>`
-        + ps.filter((p) => p.value !== null && p.value !== undefined)
-          .map((p) => `${p.marker}${p.seriesName}${p.seriesName === "Observed" || p.seriesName.endsWith("median") ? "" : ", 95% upper"}: ${fmt.num(p.value * p.value, 0)}`).join("<br>") },
+      tooltip: { ...c.tooltip, trigger: "axis", formatter: (ps) => {
+        const i = ps[0].dataIndex + a, r = q(mod, i);
+        return `${windows[i].label}<br>`
+          + ps.filter((p) => p.seriesName && p.seriesName !== band && p.value !== null && p.value !== undefined)
+            .map((p) => `${p.marker}${p.seriesName}${p.seriesName === "Observed" ? "" : ", mean"}: ${fmt.num(p.value * p.value, p.seriesName === "Observed" ? 0 : 1)}`).join("<br>")
+          + (r && r.dist_q ? `<br>${band}: ${fmt.num(r.dist_q[0], 0)}–${fmt.num(r.dist_q[6], 0)}` : "");
+      } },
       xAxis: { type: "category", data: idx.map((i) => windows[i].start.slice(0, 10)), ...axis() },
       yAxis: { type: "value", min: 0, max: sq(topv * 1.1), splitLine: { show: false }, ...axis(),
         axisLabel: { ...axis().axisLabel, customValues: ticks.map(sq), formatter: (v) => fmt.num(v * v, 0) },
