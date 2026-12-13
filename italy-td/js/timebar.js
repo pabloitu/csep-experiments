@@ -2,7 +2,7 @@ import { el, css, getJSON, select, seg, fmt } from "./util.js";
 import { makeChart, chrome, axis } from "./charts.js";
 
 // shared window and model for all pages of a time-dependent experiment: a strip of the
-// observed number of events per day against the chosen model's forecast range, and steppers
+// observed number of events per day against the chosen model's forecast number, and steppers
 // over days and event days
 export async function timebar(host, ctx, onPick) {
   const m = ctx.manifest, windows = m.time_windows;
@@ -61,64 +61,89 @@ export async function timebar(host, ctx, onPick) {
         btn("Event day ›", "Next day with events", () => nextEv(1))),
       readout, el("div", { class: "tb-fill" }), zoomSeg),
     node,
-    el("div", { class: "tb-note" }, "Bars: observed events per day (dark if M5.5+). Line and band: the model's forecast number, median and 95% range. Square-root scale."));
+    el("div", { class: "tb-note" }, "Bars: observed events per day (dark if M5.5+). Grey lines: the model's forecast number, median (dashed) and 95% upper bound; bars above it are more events than the model expected. Red: selected day, drag to move. Square-root scale."));
   host.append(bar);
 
   const chart = makeChart(node);
   const name = () => (models.find((x) => x.id === ctx.model) || models[0]).name;
   const cut = (arr) => arr.slice(span[0], span[1] + 1);
-  const mark = () => { const i = cur() - span[0]; return i >= 0 && i <= span[1] - span[0] ? [{ xAxis: i }] : []; };
   const sq = (v) => Math.sqrt(Math.max(0, v));
+  let ytop = 1, drawn = null, dragging = false;
+  const cursor = () => {
+    const i = cur() - span[0], on = i >= 0 && i <= span[1] - span[0];
+    return [
+      { id: "obs", markLine: { data: on ? [{ xAxis: i }] : [] } },
+      { id: "cursor", data: on ? [[i, ytop]] : [] },
+    ];
+  };
   function draw() {
     drawn = ctx.model;
     const a = span[0];
-    const c = chrome(), ink3 = css("--ink-3"), acc = css("--accent"), link = css("--link");
+    const c = chrome(), acc = css("--accent"), red = css("--bad"), grey = css("--ink-2");
     const q = nq[ctx.model || models[0].id];
     const top = Math.max(...cut(counts), ...(q ? cut(q).map((d) => (d ? d[6] : 0)) : [0]), 1);
     const ticks = [0, 1, 5, 20, 50, 100, 200, 500].filter((t) => t <= top * 1.1);
+    ytop = sq(top * 1.1);
     chart.setOption({
       ...c,
       animation: false,
-      grid: { left: 36, right: 12, top: 6, bottom: 22 },
-      tooltip: { ...c.tooltip, trigger: "axis", axisPointer: { type: "line" }, formatter: (p) => {
+      grid: { left: 36, right: 12, top: 8, bottom: 22 },
+      tooltip: { ...c.tooltip, trigger: "axis", axisPointer: { type: "line", lineStyle: { color: css("--line-2") } }, formatter: (p) => {
         const i = p[0].dataIndex + a, d = q && q[i];
         return `${windows[i].label}<br>Observed: ${counts[i]} event${counts[i] === 1 ? "" : "s"}`
           + (counts[i] ? `, largest M${fmt.num(mmax[i], 1)}` : "")
-          + (d ? `<br>${name()} forecast: ${fmt.num(d[3], 0)} (95% range ${fmt.num(d[0], 0)}–${fmt.num(d[6], 0)})` : "");
+          + (d ? `<br>${name()} forecast: ${fmt.num(d[3], 0)}, 95% up to ${fmt.num(d[6], 0)}` : "");
       } },
       xAxis: { type: "category", data: cut(windows.map((w) => w.start.slice(0, 10))), ...axis(), axisLabel: { ...axis().axisLabel, fontSize: 10 } },
-      yAxis: { type: "value", min: 0, max: sq(top * 1.1), splitLine: { show: false }, ...axis(),
+      yAxis: { type: "value", min: 0, max: ytop, splitLine: { show: false }, ...axis(),
         axisLabel: { ...axis().axisLabel, fontSize: 10, customValues: ticks.map(sq), formatter: (v) => fmt.num(v * v, 0) },
         axisTick: { show: true, customValues: ticks.map(sq) } },
       series: [
-        { type: "bar", data: cut(counts).map((n, i) => ({ value: sq(n), itemStyle: { color: mmax[i + a] >= 5.5 ? css("--ink") : acc } })),
+        { id: "obs", type: "bar", data: cut(counts).map((n, i) => ({ value: sq(n), itemStyle: { color: mmax[i + a] >= 5.5 ? css("--ink") : acc } })),
           barMinWidth: 1, barCategoryGap: "10%", z: 2, markLine: {
-            silent: true, symbol: "none", label: { show: false }, lineStyle: { color: link, width: 2, type: "solid" },
-            data: mark() } },
-        q ? { type: "line", stack: "band", data: cut(q).map((d) => (d ? sq(d[0]) : null)), showSymbol: false, lineStyle: { opacity: 0 }, silent: true, z: 1 } : null,
-        q ? { type: "line", stack: "band", data: cut(q).map((d) => (d ? sq(d[6]) - sq(d[0]) : null)), showSymbol: false,
-          lineStyle: { opacity: 0 }, areaStyle: { color: link, opacity: 0.18 }, silent: true, z: 1 } : null,
-        q ? { type: "line", data: cut(q).map((d) => (d ? sq(d[3]) : null)), showSymbol: false, lineStyle: { width: 1.2, color: link }, silent: true, z: 3 } : null,
+            silent: true, symbol: "none", label: { show: false }, lineStyle: { color: red, width: 2, type: "solid", opacity: 0.9 }, data: [] } },
+        q ? { type: "line", step: "middle", data: cut(q).map((d) => (d ? sq(d[6]) : null)), showSymbol: false,
+          lineStyle: { width: 1.2, color: grey }, silent: true, z: 3 } : null,
+        q ? { type: "line", step: "middle", data: cut(q).map((d) => (d ? sq(d[3]) : null)), showSymbol: false,
+          lineStyle: { width: 1, color: grey, type: "dashed", opacity: 0.7 }, silent: true, z: 3 } : null,
+        { id: "cursor", type: "scatter", data: [], symbolSize: 11, silent: true, z: 5, clip: false,
+          itemStyle: { color: red, borderColor: acc, borderWidth: 2.5, opacity: 1 } },
       ].filter(Boolean),
     }, true);
+    chart.setOption({ series: cursor() });
   }
-  chart.getZr().on("click", (e) => {
+  const at = (e) => {
     const [i] = chart.convertFromPixel({ seriesIndex: 0 }, [e.offsetX, e.offsetY]);
-    if (i >= 0 && i <= span[1] - span[0]) pick(i + span[0]);
+    return i >= 0 && i <= span[1] - span[0] ? i + span[0] : null;
+  };
+  const zr = chart.getZr();
+  zr.on("mousedown", (e) => {
+    const i = at(e);
+    if (i === null) return;
+    dragging = true;
+    ctx.win = windows[i].id;
+    sync();
   });
+  zr.on("mousemove", (e) => {
+    if (!dragging) return;
+    const i = at(e);
+    if (i !== null && windows[i].id !== ctx.win) { ctx.win = windows[i].id; sync(); }
+  });
+  const drop = () => { if (dragging) { dragging = false; pick(cur()); } };
+  zr.on("mouseup", drop);
+  zr.on("globalout", drop);
 
-  let drawn = null;
   function sync() {
     if (drawn !== ctx.model) draw();
     winSel.value = ctx.win;
     modelSel.value = ctx.model || models[0].id;
     const i = cur(), n = counts[i];
     readout.textContent = n ? `${n} event${n > 1 ? "s" : ""}, largest M${fmt.num(mmax[i], 1)}` : "No events";
-    chart.setOption({ series: [{ markLine: { data: mark() } }] });
+    chart.setOption({ series: cursor() });
   }
   draw();
   sync();
-  // the forecast band needs the results index, which is large: draw it once loaded
+  // the forecast lines need the results index, which is large: draw it once loaded
   if (nTest && m.results && m.results.index) {
     getJSON(m.results.index).then((index) => {
       for (const r of index) {

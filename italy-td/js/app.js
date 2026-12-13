@@ -92,7 +92,9 @@ async function main() {
     ctx.model = ctx.model || m.models[0].id;
     tb = await timebar(document.getElementById("timebar"), ctx, () => {
       const [name] = (location.hash.replace(/^#\/?/, "") || "experiment").split("?");
+      if (ctx.page && ctx.page.pick) ctx.page.pick(ctx.win, ctx.model);
       const q = { ...Object.fromEntries(new URLSearchParams(location.hash.split("?")[1] || "")), win: ctx.win, model: ctx.model };
+      if (ctx.page && ctx.page.pick) return history.replaceState(null, "", `#/${name}?${new URLSearchParams(q)}`);
       keepScroll = true;
       location.hash = `#/${name}?${new URLSearchParams(q)}`;
     }).catch((e) => { console.warn("timebar", e); return null; });

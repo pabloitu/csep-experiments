@@ -6,7 +6,8 @@ import { makeChart, disposeChart, chartNode, chrome, axis, windowPicker } from "
 import { GridLayer, drawColorbar } from "../gridlayer.js";
 import { sideOf, verdict } from "./results.js";
 
-let map = null, chart = null, timeChart = null, picker = null;
+let map = null, chart = null, timeChart = null, picker = null, setWin = null;
+const byKey = new WeakMap();
 
 async function loadForecast(mod, winId) {
   const rel = mod && mod.forecasts[winId];
@@ -138,8 +139,8 @@ export async function render(root, ctx) {
   let recs = null, sm = null;
   if (m.results && m.results.index) {
     Promise.all([getJSON(m.results.index), m.summary ? getJSON(m.summary).catch(() => null) : null]).then(([index, s]) => {
-      recs = {};
-      for (const x of index) recs[`${x.model}:${x.window}:${x.test}`] = x;
+      if (!byKey.has(index)) byKey.set(index, Object.fromEntries(index.map((x) => [`${x.model}:${x.window}:${x.test}`, x])));
+      recs = byKey.get(index);
       sm = s;
       drawVerdicts();
     });
@@ -326,6 +327,13 @@ export async function render(root, ctx) {
     });
   }
 
+  setWin = (win, model) => {
+    state.win = win;
+    if (model && m.models.some((x) => x.id === model)) { state.model = model; modelSel.value = model; }
+    picker.set(win);
+    refresh();
+  };
+
   async function refresh() {
     ctx.win = state.win;
     keep("forecasts", { model: state.model, win: state.win });
@@ -356,7 +364,12 @@ export async function render(root, ctx) {
   await refresh();
 }
 
+export function pick(win, model) {
+  if (setWin) setWin(win, model);
+}
+
 export function destroy() {
+  setWin = null;
   if (map) { map.remove(); map = null; }
   [chart, timeChart, picker && picker.chart].forEach(disposeChart);
   chart = timeChart = picker = null;

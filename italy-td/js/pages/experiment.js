@@ -2,7 +2,7 @@ import { el, panel, seg, fmt, doiBadge, regionMap, seriesColor, css, getJSON, TE
 import { makeChart, disposeChart, chartNode, chrome, axis } from "../charts.js";
 import { GridLayer } from "../gridlayer.js";
 
-let map = null, chart = null;
+let map = null, chart = null, setWin = null;
 
 const PRINCIPLES = [["F", "Findable"], ["A", "Accessible"], ["I", "Interoperable"], ["R", "Reusable"]];
 const NS = "http://www.w3.org/2000/svg";
@@ -244,27 +244,36 @@ export async function render(root, ctx) {
   map.drawOutline(g);
   const c = m.catalog && m.catalog.file ? (await getJSON(m.catalog.file).catch(() => null))?.testing : null;
   if (!c || !map) return;
-  const canvas = L.canvas({ padding: 0.3 }), m0 = r.mag_min ?? Math.min(...c.mag);
-  const wi = m.time_windows.length > 1 ? m.time_windows.findIndex((w) => w.id === ctx.win) : -1;
-  const day = [];
-  for (let i = 0; i < c.n; i++) {
-    const on = wi >= 0 && c.w[i].includes(wi);
-    if (on) { day.push(i); continue; }
-    L.circleMarker([c.lat[i], c.lon[i]], {
-      renderer: canvas, interactive: false, radius: 3 + Math.max(0, c.mag[i] - m0) * 2.2,
-      color: css("--surface"), weight: 1, fillColor: css("--ink"), fillOpacity: wi >= 0 ? 0.25 : 0.85,
-    }).addTo(map);
-  }
-  for (const i of day) {
-    L.circleMarker([c.lat[i], c.lon[i]], {
-      renderer: canvas, interactive: false, radius: 4 + Math.max(0, c.mag[i] - m0) * 2.6,
-      color: css("--ink"), weight: 1.5, fillColor: css("--accent"), fillOpacity: 0.95,
-    }).addTo(map);
-  }
+  const canvas = L.canvas({ padding: 0.3 }), m0 = r.mag_min ?? Math.min(...c.mag), dots = L.layerGroup().addTo(map);
+  setWin = (win) => {
+    const wi = m.time_windows.length > 1 ? m.time_windows.findIndex((w) => w.id === win) : -1;
+    const on = (i) => wi >= 0 && c.w[i].includes(wi);
+    dots.clearLayers();
+    for (let i = 0; i < c.n; i++) {
+      if (on(i)) continue;
+      dots.addLayer(L.circleMarker([c.lat[i], c.lon[i]], {
+        renderer: canvas, interactive: false, radius: 3 + Math.max(0, c.mag[i] - m0) * 2.2,
+        color: css("--surface"), weight: 1, fillColor: css("--ink"), fillOpacity: wi >= 0 ? 0.25 : 0.85,
+      }));
+    }
+    for (let i = 0; i < c.n; i++) {
+      if (!on(i)) continue;
+      dots.addLayer(L.circleMarker([c.lat[i], c.lon[i]], {
+        renderer: canvas, interactive: false, radius: 4 + Math.max(0, c.mag[i] - m0) * 2.6,
+        color: css("--ink"), weight: 1.5, fillColor: css("--accent"), fillOpacity: 0.95,
+      }));
+    }
+  };
+  setWin(ctx.win);
+}
+
+export function pick(win) {
+  if (setWin) setWin(win);
 }
 
 export function destroy() {
   if (map) { map.remove(); map = null; }
+  setWin = null;
   disposeChart(chart);
   chart = null;
 }

@@ -3,7 +3,7 @@ import {
 } from "../util.js";
 import { makeChart, disposeChart, chartNode, chrome, axis, windowPicker } from "../charts.js";
 
-let map = null, charts = [], picker = null;
+let map = null, charts = [], picker = null, setWin = null;
 
 const LABEL = { input: "Input", testing: "Testing" };
 
@@ -207,12 +207,17 @@ export async function render(root, ctx) {
     }, true);
 
     if (!per) return;
-    const counts = (k) => windows.map((win) => {
+    const counts = (k) => {
       const c = cats[k];
-      let n = 0;
-      for (let i = 0; i < c.n; i++) if (k === "testing" ? c.w[i].includes(win.i) : c.t[i] < win.s) n++;
-      return n;
-    });
+      if (k === "testing") {
+        const n = windows.map(() => 0);
+        for (let i = 0; i < c.n; i++) for (const w of c.w[i]) n[w]++;
+        return n;
+      }
+      const t = Array.from(c.t).sort((x, y) => x - y);
+      let j = 0;
+      return windows.map((win) => { while (j < t.length && t[j] < win.s) j++; return j; });
+    };
     const many = windows.length > 30, log = ks.length > 1;
     per.setOption({
       ...c,
@@ -278,6 +283,12 @@ export async function render(root, ctx) {
     ].filter(Boolean));
   }
 
+  setWin = (id) => {
+    state.win = windows.findIndex((w) => w.id === id);
+    winSel.set(id);
+    update();
+  };
+
   function update() {
     if (state.win !== null) ctx.win = windows[state.win].id;
     keep("catalogs", { kind: state.kind, ...(state.win !== null ? { win: windows[state.win].id } : {}) });
@@ -292,7 +303,12 @@ export async function render(root, ctx) {
   update();
 }
 
+export function pick(win) {
+  if (setWin) setWin(win);
+}
+
 export function destroy() {
+  setWin = null;
   if (map) { map.remove(); map = null; }
   if (picker) disposeChart(picker.chart);
   charts.forEach(disposeChart);

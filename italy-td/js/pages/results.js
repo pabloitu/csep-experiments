@@ -5,7 +5,7 @@ import {
 import { makeChart, disposeChart, chartNode, chrome, axis, windowPicker } from "../charts.js";
 import { summary } from "./summary.js";
 
-let charts = [], picker = null, page = null;
+let charts = [], picker = null, page = null, setWin = null;
 
 // test descriptions, from the pyCSEP documentation and the floatCSEP functions
 const ABOUT = {
@@ -642,6 +642,13 @@ export async function render(root, ctx) {
     keep("results", { sub: state.sub, test: state.test, win: state.win, view: state.view, ...(state.pick ? { model: state.pick } : {}) });
   }
 
+  setWin = (win, model) => {
+    state.win = win;
+    if (model) state.pick = model;
+    picker.set(win);
+    update();
+  };
+
   function update() {
     ctx.win = state.win;
     keepState();
@@ -669,7 +676,12 @@ export async function render(root, ctx) {
   update();
 }
 
+export function pick(win, model) {
+  if (setWin) setWin(win, model);
+}
+
 export function destroy() {
+  setWin = null;
   charts.forEach(disposeChart);
   if (picker) disposeChart(picker.chart);
   charts = [];
