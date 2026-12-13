@@ -129,8 +129,8 @@ export async function render(root, ctx) {
       for (let i = 0; i < c.n; i++) {
         if (c.w[i].includes(state.win)) continue;
         markers.addLayer(L.circleMarker([c.lat[i], c.lon[i]], {
-          renderer: canvas, interactive: false, radius: radius(c.mag[i]) * 0.8, color: css("--surface"), weight: 0.6,
-          fillColor: css("--ink-2"), fillOpacity: 0.6,
+          renderer: canvas, interactive: false, radius: radius(c.mag[i]), color: css("--ink-2"), weight: 0.8, opacity: 0.8,
+          fillColor: color("testing"), fillOpacity: 0.5,
         }));
       }
     }
@@ -140,7 +140,7 @@ export async function render(root, ctx) {
       for (const { i } of items) {
         const mk = L.circleMarker([c.lat[i], c.lon[i]], {
           renderer: canvas, radius: radius(c.mag[i]) + (testing && state.win !== null ? 1 : 0),
-          color: testing && state.win !== null ? css("--ink") : css("--surface"), weight: testing ? (state.win !== null ? 1.5 : 1) : 0.6,
+          color: testing && state.win !== null ? css("--bad") : css("--surface"), weight: testing ? (state.win !== null ? 2.5 : 1) : 0.6,
           fillColor: color(k), fillOpacity: testing ? 0.92 : 0.7,
         });
         const wins = testing ? `<br>Window ${c.w[i].map((x) => x + 1).join(", ")}` : "";
@@ -152,9 +152,10 @@ export async function render(root, ctx) {
     }
     const ticks = [magLo, (magLo + magHi) / 2, magHi].map((v) => +v.toFixed(1));
     legend.replaceChildren(
-      ...kinds().slice().reverse().map((k) => el("span", {}, swatch(color(k), "dot"),
-        k === "testing" && state.win !== null ? "Testing catalog, this window" : `${LABEL[k]} catalog`)),
-      state.win !== null && kinds().includes("testing") ? el("span", {}, swatch(css("--ink-2"), "dot"), "Other windows") : null,
+      ...kinds().slice().reverse().map((k) => el("span", {}, k === "testing" && state.win !== null
+        ? [el("i", { class: "swatch dot", style: { background: color(k), border: `2px solid ${css("--bad")}` } }), "Testing catalog, this window"]
+        : [swatch(color(k), "dot"), `${LABEL[k]} catalog`])),
+      state.win !== null && kinds().includes("testing") ? el("span", {}, el("i", { class: "swatch dot", style: { background: color("testing"), opacity: 0.5, border: `1px solid ${css("--ink-2")}` } }), "Testing catalog, other windows") : null,
       el("span", {}, ticks.map((t) => el("i", {
         class: "swatch dot",
         style: { width: `${2 * radius(t)}px`, height: `${2 * radius(t)}px`, background: "none", border: `1px solid ${css("--ink-2")}` },
