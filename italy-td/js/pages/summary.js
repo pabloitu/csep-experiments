@@ -30,9 +30,9 @@ export async function summary(root, m, charts) {
     const st = { kind: "ig_ll", part: "" };
     const kindSeg = seg([["ig_ll", `Information gain vs ${sm.ref}`], ["ll", "Log-likelihood"]], st.kind, (v) => { st.kind = v; draw(); });
     const partSeg = seg(PARTS, st.part, (v) => { st.part = v; draw(); });
-    const chart = add("Summary", el("div", {}, head(kindSeg, partSeg), chartNode("tall")), { tight: true });
+    const chart = add("Summary", el("div", {}, head(kindSeg, partSeg), chartNode("tall")), { sub: "Cumulative over all windows", tight: true });
     const tableWrap = el("div", { class: "table-scroll" });
-    add("Summary Table", tableWrap, { flush: true }, false);
+    add("Summary Table", tableWrap, { flush: true, sub: "nats" }, false);
     const cols = [["ll", "LL"], ["ig_ll", "IG"], ["ig_ll_n", "IG number"], ["ig_ll_s", "IG spatial"], ["ig_ll_m", "IG magnitude"]];
     function draw() {
       const key = st.kind + st.part, c = chrome();
@@ -102,7 +102,7 @@ export async function summary(root, m, charts) {
       }));
       chart.setOption({
         ...c,
-        legend: { ...c.legend, data: names },
+        legend: { ...c.legend, data: [...names, { name: "observed", icon: "rect", itemStyle: { color: ink } }] },
         grid: { ...c.grid, left: 64, top: 36, bottom: 40 },
         tooltip: { ...c.tooltip, trigger: "item", formatter: (p) => {
           const [x, lo, hi, me, bad, i] = p.data, y = ys[Math.round(x)];
@@ -131,7 +131,7 @@ export async function summary(root, m, charts) {
             } },
         ],
       }, true);
-      sub.textContent = "";
+      sub.textContent = "Bar: 95% interval · dot: median · open dot: inconsistent";
     }
     function draw() {
       msel.style.display = st.view === "cum" ? "" : "none";
@@ -143,12 +143,12 @@ export async function summary(root, m, charts) {
   // randomized PIT of the daily number of events, all days pooled: flat when calibrated
   function pit() {
     const names = models.filter((n) => sm.pit[n]);
-    const chart = add("Calibration of the Daily Number", el("div", {}, chartNode()), { tight: true });
+    const chart = add("Calibration of the Daily Number", el("div", {}, chartNode()), { sub: "Flat is calibrated", tight: true });
     return () => {
       const c = chrome();
       chart.setOption({
         ...c,
-        legend: { ...c.legend, data: names },
+        legend: { ...c.legend, data: names, formatter: (n) => `${n}  χ² ${sm.pit[n].chi2}` },
         grid: { ...c.grid, left: 52, top: 36, bottom: 36 },
         tooltip: { ...c.tooltip, trigger: "axis", valueFormatter: (v) => fmt.num(v, 2) },
         xAxis: axis({ type: "category", data: [...Array(10).keys()].map((i) => `${i / 10}–${(i + 1) / 10}`) }),
@@ -165,7 +165,7 @@ export async function summary(root, m, charts) {
   // paired information gain vs the reference with its 95% interval, over all days and by period
   function paired() {
     const names = models.filter((n) => sm.paired.ig[n]), periods = Object.keys(sm.paired.periods);
-    const chart = add(`Paired Information Gain vs ${sm.ref}`, el("div", {}, chartNode()), { tight: true });
+    const chart = add(`Paired Information Gain vs ${sm.ref}`, el("div", {}, chartNode()), { sub: "95% intervals", tight: true });
     return () => {
       const c = chrome(), pcol = [css("--ink"), css("--bad"), css("--link")];
       const series = periods.map((p, j) => ({

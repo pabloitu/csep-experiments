@@ -336,7 +336,7 @@ export async function render(root, ctx) {
       yName = "Simulations";
     } else return hide();
     detailPanel.style.display = "";
-    detailSub.textContent = mName[rec.model];
+    detailSub.textContent = `${mName[rec.model]} · red: inconsistent values`;
     const ok = verdict(rec, a, side), color = ok === null ? css("--ink-3") : ok ? css("--good") : css("--bad");
     const prob = yName === "Probability", c = chrome(), bad = css("--bad"), eps = hw * 1e-3;
     const low = (x) => x + hw < lo - eps, high = (x) => x - hw > hi + eps;
