@@ -149,7 +149,6 @@ async function main() {
   const td = m.experiment.exp_class === "Time-Dependent" && m.time_windows.length > 1;
   if (td) {
     const w = m.time_windows;
-    ctx.win = ctx.win || w[w.length - 1].id;
     ctx.model = ctx.model || m.models[0].id;
     tb = await timebar(tbHost, ctx, () => {
       const [name] = (location.hash.replace(/^#\/?/, "") || "experiment").split("?");
@@ -159,6 +158,7 @@ async function main() {
       keepScroll = true;
       location.hash = `#/${name}?${new URLSearchParams(q)}`;
     }).catch((e) => { console.warn("timebar", e); return null; });
+    ctx.win = ctx.win || w[w.length - 1].id;
     if (tb) html.setAttribute("data-timebar", "");
   }
   window.addEventListener("fc-keep", (e) => {

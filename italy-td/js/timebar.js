@@ -11,6 +11,8 @@ export async function timebar(host, ctx, onPick) {
   const counts = windows.map(() => 0), mmax = windows.map(() => 0);
   cat.w.forEach((ws, k) => ws.forEach((i) => { counts[i]++; mmax[i] = Math.max(mmax[i], cat.mag[k]); }));
   const evIdx = counts.map((n, i) => (n ? i : -1)).filter((i) => i >= 0);
+  // land on the day of the largest event
+  if (!ctx.win && evIdx.length) ctx.win = windows[evIdx.reduce((a, i) => (mmax[i] > mmax[a] ? i : a))].id;
   const wIdx = Object.fromEntries(windows.map((w, i) => [w.id, i]));
   const models = m.models;
   const nTest = (m.tests || []).find((t) => /number_test$/.test(t.func || ""));
