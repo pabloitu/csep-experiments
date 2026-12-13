@@ -146,7 +146,8 @@ export async function timebar(host, ctx, onPick) {
     winSel.value = ctx.win;
     modelSel.value = ctx.model || models[0].id;
     const i = cur(), n = counts[i];
-    readout.textContent = n ? `${n} event${n > 1 ? "s" : ""}, largest M${fmt.num(mmax[i], 1)}` : "No events";
+    readout.textContent = `${n} event${n === 1 ? "" : "s"}`;
+    readout.title = n ? `Largest M${fmt.num(mmax[i], 1)}` : "";
     chart.setOption({ series: cursor() });
   }
   draw();
