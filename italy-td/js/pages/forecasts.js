@@ -1,12 +1,11 @@
 import {
   el, panel, select, field, fmt, getJSON, getBytes, regionMap, css, seriesColor, debounce, keep, dualRange, checkbox,
-  poissonQuantiles,
 } from "../util.js";
 import { makeChart, disposeChart, chartNode, chrome, axis, windowPicker } from "../charts.js";
 import { GridLayer, drawColorbar } from "../gridlayer.js";
 import { sideOf, verdict } from "./results.js";
 
-let map = null, chart = null, timeChart = null, picker = null, setWin = null;
+let map = null, chart = null, timeChart = null, picker = null, setWin = null, spanListener = null;
 const byKey = new WeakMap();
 
 async function loadForecast(mod, winId) {
@@ -101,7 +100,7 @@ export async function render(root, ctx) {
   const right = el("div", { class: "span-8 stack" },
     panel("Forecast Map", el("div", {}, el("div", { class: "map-wrap" }, mapNode, tip),
       el("div", { class: "colorbar" }, el("span", {}, "log₁₀ rate per cell"), cbLo, cb, cbHi, note)), { flush: true }),
-    timeNode ? panel("Expected and Observed Events per Window", timeNode, { tight: true }) : null,
+    timeNode ? panel("Observed and Forecast Number of Events", timeNode, { tight: true, sub: "Lines: 95% upper bound, dashed: median. Click a model in the legend to compare. Follows the time bar range." }) : null,
     mags.length > 1 ? panel("Expected N(≥M) per Model", totalsNode, { tight: true }) : null);
   root.append(left, right);
 
@@ -259,73 +258,70 @@ export async function render(root, ctx) {
     });
   }
 
-  // expected events of every model per window (lines), observed events (bars) and the 95%
-  // range of the selected model: from its N-test when the whole magnitude range is shown, else Poisson
+  // observed events per window (bars) against the forecast number of every model (95% upper bound,
+  // the selected model also with its median), over the range picked in the time bar
+  let timeKey = null;
   function drawTime() {
     if (!timeChart) return;
-    const c = chrome(), k = state.k, k1 = state.k1;
-    // without an exported forecast, the expected number comes from the N-test of that window
-    const expected = (mod, w) => {
-      const t = mod.totals && mod.totals[w.id];
-      if (t) return t[k] - (top() ? 0 : t[k1 + 1] || 0);
-      const rec = k === 0 && top() && ntest && ntest[`${mod.id}:${w.id}`];
-      if (!rec || rec.status === "not-valid") return null;
-      if (rec.dist && rec.dist.type === "poisson") return rec.dist.params[0];
-      return rec.dist_mean ?? (rec.dist_q ? rec.dist_q[3] : null);
-    };
-    const observed = windows.map((w, i) => {
-      if (!catalog) return null;
-      let n = 0;
-      for (let j = 0; j < catalog.n; j++) if (catalog.w[j].includes(i) && inRange(catalog.mag[j])) n++;
-      return n || null;
-    });
-    const mod = model(), full = k === 0 && top();
-    const range = windows.map((w) => {
-      const lam = expected(mod, w), rec = full && ntest && ntest[`${mod.id}:${w.id}`];
-      if (rec && rec.dist_q) return [rec.dist_q[0], rec.dist_q[6]];
-      if (rec && rec.dist && rec.dist.type === "poisson") return poissonQuantiles(rec.dist.params[0], [0.025, 0.975]);
-      return lam === null ? null : poissonQuantiles(lam, [0.025, 0.975]);
-    });
-    const fromTest = full && ntest && windows.some((w) => ntest[`${mod.id}:${w.id}`]);
-    const pos = (v) => (v > 0 ? v : null);
-    const color = seriesColor(m.models.indexOf(mod));
-    const series = m.models.map((x, i) => ({
-      name: x.name, type: "line", symbol: "none", z: x.id === mod.id ? 5 : 3,
-      lineStyle: { width: x.id === mod.id ? 2.5 : 1.2, color: seriesColor(i), opacity: x.id === mod.id ? 1 : 0.35 },
-      itemStyle: { color: seriesColor(i) },
-      data: windows.map((w) => pos(expected(x, w))),
+    const span = ctx.span || [0, windows.length - 1], a = span[0];
+    const idx = windows.map((w, i) => i).slice(span[0], span[1] + 1);
+    const key = [state.model, state.k, state.k1, span.join(), !!catalog, !!ntest].join("|");
+    const cur = wi() - a, cursor = cur >= 0 && cur < idx.length ? [{ xAxis: cur }] : [];
+    if (key === timeKey) {
+      timeChart.setOption({ series: [{ id: "obs", markLine: { data: cursor } }] });
+      return;
+    }
+    timeKey = key;
+    const c = chrome(), mod = model(), full = state.k === 0 && top(), sq = (v) => Math.sqrt(Math.max(0, v));
+    const obs = idx.map(() => 0);
+    if (catalog) {
+      for (let j = 0; j < catalog.n; j++) {
+        if (!inRange(catalog.mag[j])) continue;
+        for (const i of catalog.w[j]) if (i >= span[0] && i <= span[1]) obs[i - a]++;
+      }
+    }
+    const q = (x, i) => (full && ntest ? ntest[`${x.id}:${windows[i].id}`] : null);
+    const series = m.models.map((x, j) => ({
+      name: x.name, type: "line", step: "middle", symbol: "none", silent: true, z: x.id === mod.id ? 5 : 3,
+      lineStyle: { width: x.id === mod.id ? 2 : 1, color: seriesColor(j), opacity: x.id === mod.id ? 1 : 0.55 },
+      itemStyle: { color: seriesColor(j) },
+      data: idx.map((i) => { const r = q(x, i); return r && r.dist_q ? sq(r.dist_q[6]) : null; }),
     }));
-    const bandName = `95% range, ${mod.name}${fromTest ? " (N-test)" : " (Poisson)"}`;
-    const edge = (j) => ({
-      name: bandName, type: "line", symbol: "none", silent: true, z: 4,
-      lineStyle: { color, width: 1, type: "dashed" }, itemStyle: { color },
-      data: windows.map((w, i) => (expected(mod, w) !== null && range[i] ? pos(range[i][j]) : null)),
-    });
-    series.push(edge(0), edge(1),
-      { name: "Observed", type: "bar", yAxisIndex: 1, barMaxWidth: 8, z: 4, data: observed,
-        itemStyle: { color: css("--ink"), opacity: 0.7 },
-        markLine: { silent: true, symbol: "none", lineStyle: { color: css("--accent"), width: 2 }, label: { show: false },
-          data: [{ xAxis: windows.findIndex((w) => w.id === state.win) }] } },
+    series.push(
+      { name: `${mod.name}, median`, type: "line", step: "middle", symbol: "none", silent: true, z: 5,
+        lineStyle: { width: 1.5, type: "dashed", color: seriesColor(m.models.indexOf(mod)) },
+        itemStyle: { color: seriesColor(m.models.indexOf(mod)) },
+        data: idx.map((i) => { const r = q(mod, i); return r && r.dist_q ? sq(r.dist_q[3]) : null; }) },
+      { id: "obs", name: "Observed", type: "bar", barMinWidth: 1, barCategoryGap: "10%", z: 2,
+        data: obs.map(sq), itemStyle: { color: css("--accent") },
+        markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: css("--bad"), width: 2, type: "solid" }, data: cursor } },
     );
+    const topv = Math.max(1, ...obs, ...m.models.flatMap((x) => idx.map((i) => { const r = q(x, i); return r && r.dist_q ? r.dist_q[6] : 0; })));
+    const ticks = [0, 1, 2, 5, 10, 20, 50, 100, 200, 500].filter((t) => t <= topv * 1.1);
     timeChart.setOption({
       ...c,
-      legend: { ...c.legend, data: [...m.models.map((x) => x.name), bandName, "Observed"] },
-      grid: { ...c.grid, left: 56, right: 48, top: 48, bottom: 44 },
-      tooltip: { ...c.tooltip, trigger: "axis", formatter: (ps) => `${windows[ps[0].dataIndex].label}<br>`
-        + ps.filter((q) => !q.seriesName.startsWith("95%") && q.value !== null && q.value !== undefined)
-          .map((q) => `${q.seriesName}: ${q.seriesName === "Observed" ? q.value : fmt.sci(q.value)}`).join("<br>") },
-      xAxis: { type: "category", data: windows.map((w) => w.start.slice(0, 10)), ...axis() },
-      yAxis: [{ type: "log", name: "Expected", ...axis() },
-        { type: "value", name: "Observed", minInterval: 1, position: "right", ...axis(), splitLine: { show: false } }],
+      animation: false,
+      legend: { ...c.legend, data: ["Observed", ...m.models.map((x) => x.name), `${mod.name}, median`],
+        selected: Object.fromEntries(m.models.map((x) => [x.name, x.id === mod.id])) },
+      grid: { ...c.grid, left: 48, right: 20, top: 48, bottom: 40 },
+      tooltip: { ...c.tooltip, trigger: "axis", formatter: (ps) => `${windows[ps[0].dataIndex + a].label}<br>`
+        + ps.filter((p) => p.value !== null && p.value !== undefined)
+          .map((p) => `${p.marker}${p.seriesName}${p.seriesName === "Observed" || p.seriesName.endsWith("median") ? "" : ", 95% upper"}: ${fmt.num(p.value * p.value, 0)}`).join("<br>") },
+      xAxis: { type: "category", data: idx.map((i) => windows[i].start.slice(0, 10)), ...axis() },
+      yAxis: { type: "value", name: "Events (√ scale)", min: 0, max: sq(topv * 1.1), splitLine: { show: false }, ...axis(),
+        axisLabel: { ...axis().axisLabel, customValues: ticks.map(sq), formatter: (v) => fmt.num(v * v, 0) },
+        axisTick: { show: true, customValues: ticks.map(sq) } },
       series,
     }, true);
-    timeChart.off("click");
     timeChart.getZr().off("click");
     timeChart.getZr().on("click", (e) => {
       const [i] = timeChart.convertFromPixel({ seriesIndex: 0 }, [e.offsetX, e.offsetY]);
-      if (i >= 0 && i < windows.length) { state.win = windows[i].id; picker.set(state.win); refresh(); }
+      if (i >= 0 && i < idx.length) { state.win = windows[i + a].id; picker.set(state.win); refresh(); }
     });
   }
+  if (spanListener) window.removeEventListener("fc-span", spanListener);
+  spanListener = drawTime;
+  window.addEventListener("fc-span", drawTime);
 
   setWin = (win, model) => {
     state.win = win;
@@ -338,6 +334,7 @@ export async function render(root, ctx) {
     ctx.win = state.win;
     keep("forecasts", { model: state.model, win: state.win });
     drawVerdicts();
+    drawTime();
     note.textContent = "loading";
     fc = await loadForecast(model(), state.win).catch((e) => { console.error(e); return null; });
     note.textContent = "";
@@ -371,6 +368,7 @@ export function pick(win, model) {
 export function destroy() {
   setWin = null;
   if (map) { map.remove(); map = null; }
+  window.removeEventListener("fc-span", spanListener);
   [chart, timeChart, picker && picker.chart].forEach(disposeChart);
   chart = timeChart = picker = null;
 }

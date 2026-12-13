@@ -23,10 +23,11 @@ themeSeg.addEventListener("click", (e) => {
   html.setAttribute("data-theme", b.dataset.theme);
   try { localStorage.setItem("fc-theme", b.dataset.theme); } catch (err) {}
   pressed();
+  reset();
   route();
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-  if (!html.getAttribute("data-theme")) { pressed(); route(); }
+  if (!html.getAttribute("data-theme")) { pressed(); reset(); route(); }
 });
 pressed();
 
@@ -40,12 +41,54 @@ function postHeight() {
 }
 if (embedded) new ResizeObserver(postHeight).observe(document.body);
 
+// each page is built once and kept, hidden, while another is shown; links that change more
+// than the window or model build it again
+const views = {};
+const base = (q) => {
+  const p = new URLSearchParams(q || "");
+  p.delete("win");
+  p.delete("model");
+  return p.toString();
+};
+
+function reset() {
+  for (const [k, v] of Object.entries(views)) {
+    if (v.mod && v.mod.destroy) v.mod.destroy();
+    v.node.remove();
+    delete views[k];
+  }
+  warmed = false;
+}
+
+function build(page, b, c) {
+  const node = el("div", { class: "view off" }, el("div", { class: "empty" }, "Loading…"));
+  root.append(node);
+  const v = views[page] = { node, base: b, win: c.win, model: c.model };
+  v.ready = (async () => {
+    v.mod = await pages[page]();
+    node.replaceChildren();
+    try {
+      await v.mod.render(node, c);
+    } catch (err) {
+      console.error(err);
+      node.replaceChildren(el("div", { class: "empty" }, `This page could not be built: ${err.message}`));
+    }
+  })();
+  return v;
+}
+
+// once the first page is up, the others are built in the background so switching is instant
+let warmed = false;
+const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 200));
+function warm() {
+  const next = Object.keys(pages).find((k) => !views[k]);
+  if (next) build(next, "", Object.assign(Object.create(ctx), { params: { win: ctx.win, model: ctx.model } })).ready.then(() => idle(warm));
+}
+
 async function route() {
   const [name, query] = (location.hash.replace(/^#\/?/, "") || "experiment").split("?");
   const page = pages[name] ? name : "experiment";
   for (const a of document.querySelectorAll("#nav a")) a.classList.toggle("active", a.dataset.page === page);
-  if (ctx.page && ctx.page.destroy) ctx.page.destroy();
-  root.replaceChildren(el("div", { class: "empty" }, "Loading…"));
   ctx.params = Object.fromEntries(new URLSearchParams(query || ""));
   if (ctx.params.win) ctx.win = ctx.params.win;
   if (ctx.params.model) ctx.model = ctx.params.model;
@@ -55,17 +98,28 @@ async function route() {
   }
   const y = keepScroll ? window.scrollY : 0;
   keepScroll = false;
-  ctx.page = await pages[page]();
-  root.replaceChildren();
-  try {
-    await ctx.page.render(root, ctx);
-  } catch (err) {
-    console.error(err);
-    root.replaceChildren(el("div", { class: "empty" }, `This page could not be built: ${err.message}`));
+  for (const v of Object.values(views)) v.node.classList.add("off");
+  let v = views[page];
+  const b = base(query);
+  if (v && b && b !== v.base) {
+    await v.ready;
+    if (v.mod.destroy) v.mod.destroy();
+    v.node.remove();
+    v = null;
   }
+  if (!v) v = build(page, b, ctx);
+  v.node.classList.remove("off");
+  await v.ready;
+  ctx.page = v.mod;
+  if (v.mod.pick && (v.win !== ctx.win || v.model !== ctx.model)) v.mod.pick(ctx.win, ctx.model);
+  Object.assign(v, { win: ctx.win, model: ctx.model });
   if (tb) tb.sync();
-  if (y) window.scrollTo(0, y);
+  window.scrollTo(0, y);
   postHeight();
+  if (!warmed && !embedded) {
+    warmed = true;
+    idle(warm);
+  }
 }
 
 async function main() {

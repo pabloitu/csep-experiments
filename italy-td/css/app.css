@@ -390,5 +390,8 @@ html[data-timebar] .field:has(> .picker) { display: none; }
 .tb-note .k { display: inline-block; }
 .tb-note .k.bar { width: 4px; height: 10px; background: var(--accent); }
 .tb-note .k.bar.big { background: var(--ink); }
-.tb-note .k.line { width: 16px; border-top: 1.5px solid var(--ink-2); }
+.tb-note .k.line { width: 16px; border-top: 1.5px solid var(--link); }
 .tb-note .k.line.dash { border-top-style: dashed; }
+#page { row-gap: 0; }
+.view { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; min-width: 0; }
+.view.off { height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }

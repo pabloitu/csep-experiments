@@ -43,10 +43,11 @@ export async function timebar(host, ctx, onPick) {
     const y0 = a.slice(0, 4), y1 = b.slice(0, 4);
     return [a, `Sequence ${y0 === y1 ? y0 : y0 + "–" + y1.slice(2)}`, [Math.max(0, day(a) - 10), Math.min(windows.length - 1, day(b) + 10)]];
   }));
-  let span = ranges[0][2];
+  let span = ctx.span = ranges[0][2];
   const zoomSeg = seg(ranges.map(([k, label]) => [k, label]), "all", (k) => {
-    span = ranges.find((r) => r[0] === k)[2];
+    span = ctx.span = ranges.find((r) => r[0] === k)[2];
     draw();
+    window.dispatchEvent(new Event("fc-span"));
   });
   zoomSeg.classList.add("small");
 
@@ -83,7 +84,7 @@ export async function timebar(host, ctx, onPick) {
   function draw() {
     drawn = ctx.model;
     const a = span[0];
-    const c = chrome(), acc = css("--accent"), red = css("--bad"), grey = css("--ink-2");
+    const c = chrome(), acc = css("--accent"), red = css("--bad"), fcol = css("--link");
     const q = nq[ctx.model || models[0].id];
     const top = Math.max(...cut(counts), ...(q ? cut(q).map((d) => (d ? d[6] : 0)) : [0]), 1);
     const ticks = [0, 1, 5, 20, 50, 100, 200, 500].filter((t) => t <= top * 1.1);
@@ -107,9 +108,9 @@ export async function timebar(host, ctx, onPick) {
           barMinWidth: 1, barCategoryGap: "10%", z: 2, markLine: {
             silent: true, symbol: "none", label: { show: false }, lineStyle: { color: red, width: 2, type: "solid", opacity: 0.9 }, data: [] } },
         q ? { type: "line", step: "middle", data: cut(q).map((d) => (d ? sq(d[6]) : null)), showSymbol: false,
-          lineStyle: { width: 1.2, color: grey }, silent: true, z: 3 } : null,
+          lineStyle: { width: 1.2, color: fcol }, silent: true, z: 3 } : null,
         q ? { type: "line", step: "middle", data: cut(q).map((d) => (d ? sq(d[3]) : null)), showSymbol: false,
-          lineStyle: { width: 1, color: grey, type: "dashed", opacity: 0.7 }, silent: true, z: 3 } : null,
+          lineStyle: { width: 1, color: fcol, type: "dashed", opacity: 0.7 }, silent: true, z: 3 } : null,
         { id: "cursor", type: "scatter", data: [], symbolSize: 11, silent: true, z: 5, clip: false,
           itemStyle: { color: red, borderColor: acc, borderWidth: 2.5, opacity: 1 } },
       ].filter(Boolean),

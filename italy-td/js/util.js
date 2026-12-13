@@ -204,6 +204,7 @@ export function downloadCSV(name, header, rows) {
 
 // page state in the url, so a view can be linked
 export function keep(page, params) {
+  if (((location.hash.replace(/^#\/?/, "") || "experiment").split("?")[0]) !== page) return;
   history.replaceState(null, "", `#/${page}?${new URLSearchParams(params)}`);
   window.dispatchEvent(new CustomEvent("fc-keep", { detail: params }));
 }
