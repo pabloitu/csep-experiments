@@ -150,13 +150,17 @@ async function main() {
   if (td) {
     const w = m.time_windows;
     ctx.model = ctx.model || m.models[0].id;
+    // a pick in the time bar updates the shown page in place when it can, else routes to it again
     tb = await timebar(tbHost, ctx, () => {
-      const [name] = (location.hash.replace(/^#\/?/, "") || "experiment").split("?");
-      if (ctx.page && ctx.page.pick) ctx.page.pick(ctx.win, ctx.model);
-      const q = { ...Object.fromEntries(new URLSearchParams(location.hash.split("?")[1] || "")), win: ctx.win, model: ctx.model };
-      if (ctx.page && ctx.page.pick) return history.replaceState(null, "", `#/${name}?${new URLSearchParams(q)}`);
-      keepScroll = true;
-      location.hash = `#/${name}?${new URLSearchParams(q)}`;
+      const [name, query] = (location.hash.replace(/^#\/?/, "") || "experiment").split("?");
+      const url = `#/${name}?${new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(query || "")), win: ctx.win, model: ctx.model })}`;
+      if (ctx.page && ctx.page.pick) {
+        ctx.page.pick(ctx.win, ctx.model);
+        history.replaceState(null, "", url);
+      } else {
+        keepScroll = true;
+        location.hash = url;
+      }
     }).catch((e) => { console.warn("timebar", e); return null; });
     ctx.win = ctx.win || w[w.length - 1].id;
     if (tb) html.setAttribute("data-timebar", "");

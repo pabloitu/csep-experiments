@@ -151,11 +151,13 @@ export async function render(root, ctx) {
       }
     }
     const ticks = [magLo, (magLo + magHi) / 2, magHi].map((v) => +v.toFixed(1));
+    const dot = (bg, border, opacity = 1) => el("i", { class: "swatch dot", style: { background: bg, border, opacity } });
+    const one = state.win !== null && kinds().includes("testing");
     legend.replaceChildren(
-      ...kinds().slice().reverse().map((k) => el("span", {}, k === "testing" && state.win !== null
-        ? [el("i", { class: "swatch dot", style: { background: color(k), border: `2px solid ${css("--bad")}` } }), "Testing catalog, this window"]
+      ...kinds().slice().reverse().map((k) => el("span", {}, one && k === "testing"
+        ? [dot(color(k), `2px solid ${css("--bad")}`), "Testing catalog, this window"]
         : [swatch(color(k), "dot"), `${LABEL[k]} catalog`])),
-      state.win !== null && kinds().includes("testing") ? el("span", {}, el("i", { class: "swatch dot", style: { background: color("testing"), opacity: 0.5, border: `1px solid ${css("--ink-2")}` } }), "Testing catalog, other windows") : null,
+      one ? el("span", {}, dot(color("testing"), `1px solid ${css("--ink-2")}`, 0.5), "Testing catalog, other windows") : null,
       el("span", {}, ticks.map((t) => el("i", {
         class: "swatch dot",
         style: { width: `${2 * radius(t)}px`, height: `${2 * radius(t)}px`, background: "none", border: `1px solid ${css("--ink-2")}` },
@@ -232,7 +234,7 @@ export async function render(root, ctx) {
         type: "category", ...axis(),
         data: windows.map((x) => (many ? x.end.slice(0, 10) : x.label)),
         axisLabel: {
-          ...axis().axisLabel, interval: many ? Math.ceil(windows.length / 12) : 0, rotate: !many && windows.length > 6 ? 30 : 0,
+          ...axis().axisLabel, interval: many ? Math.ceil(windows.length / 8) : 0, hideOverlap: true, rotate: !many && windows.length > 6 ? 30 : 0,
         },
       },
       yAxis: { type: log ? "log" : "value", minInterval: 1, min: log ? 1 : 0, ...axis() },

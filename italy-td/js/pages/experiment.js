@@ -200,7 +200,7 @@ function windowsChart(node, m) {
 export async function render(root, ctx) {
   const m = ctx.manifest, e = m.experiment, r = m.region || {};
   const mapNode = el("div", { class: "map" });
-  const winNode = m.time_windows.length > 1 ? chartNode("short") : null;
+  const winNode = m.time_windows.length > 1 && m.time_windows.length <= 60 ? chartNode("short") : null;
   const depth = r.depth_min !== null && r.depth_min !== undefined ? `${r.depth_min} – ${r.depth_max} km` : null;
   root.append(
     el("div", { class: "span-4 stack" },
@@ -245,22 +245,17 @@ export async function render(root, ctx) {
   const c = m.catalog && m.catalog.file ? (await getJSON(m.catalog.file).catch(() => null))?.testing : null;
   if (!c || !map) return;
   const canvas = L.canvas({ padding: 0.3 }), m0 = r.mag_min ?? Math.min(...c.mag), dots = L.layerGroup().addTo(map);
+  // events of the chosen window on top, in the accent colour with a red ring
   setWin = (win) => {
     const wi = m.time_windows.length > 1 ? m.time_windows.findIndex((w) => w.id === win) : -1;
     const on = (i) => wi >= 0 && c.w[i].includes(wi);
     dots.clearLayers();
-    for (let i = 0; i < c.n; i++) {
-      if (on(i)) continue;
+    for (const i of [...Array(c.n).keys()].sort((a, b) => on(a) - on(b))) {
+      const hit = on(i), s = Math.max(0, c.mag[i] - m0);
       dots.addLayer(L.circleMarker([c.lat[i], c.lon[i]], {
-        renderer: canvas, interactive: false, radius: 3 + Math.max(0, c.mag[i] - m0) * 2.2,
-        color: css("--surface"), weight: 1, fillColor: css("--ink"), fillOpacity: wi >= 0 ? 0.55 : 0.85,
-      }));
-    }
-    for (let i = 0; i < c.n; i++) {
-      if (!on(i)) continue;
-      dots.addLayer(L.circleMarker([c.lat[i], c.lon[i]], {
-        renderer: canvas, interactive: false, radius: 4 + Math.max(0, c.mag[i] - m0) * 2.6,
-        color: css("--bad"), weight: 2.5, fillColor: css("--accent"), fillOpacity: 1,
+        renderer: canvas, interactive: false, radius: hit ? 4 + s * 2.6 : 3 + s * 2.2,
+        color: hit ? css("--bad") : css("--surface"), weight: hit ? 2.5 : 1,
+        fillColor: hit ? css("--accent") : css("--ink"), fillOpacity: hit ? 1 : wi >= 0 ? 0.55 : 0.85,
       }));
     }
   };

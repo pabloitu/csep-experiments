@@ -1,5 +1,6 @@
 import {
   el, panel, select, field, fmt, getJSON, getBytes, regionMap, css, seriesColor, debounce, keep, dualRange, checkbox,
+  poissonQuantiles, forecastNumber,
 } from "../util.js";
 import { makeChart, disposeChart, chartNode, chrome, axis, windowPicker } from "../charts.js";
 import { GridLayer, drawColorbar } from "../gridlayer.js";
@@ -81,8 +82,8 @@ export async function render(root, ctx) {
 
   const left = el("div", { class: "span-4 stack" },
     panel("Forecast", el("div", {},
-      el("div", { class: "group" }, document.documentElement.hasAttribute("data-timebar") ? null : field("Model", modelSel),
-        field("Time window", winStep)),
+      document.documentElement.hasAttribute("data-timebar") ? null
+        : el("div", { class: "group" }, field("Model", modelSel), field("Time window", winStep)),
       el("div", { class: "group" },
         field("Magnitude range", magCtl),
         field("Colour scale, log₁₀ rate per cell", scaleCtl),
@@ -100,7 +101,7 @@ export async function render(root, ctx) {
   const right = el("div", { class: "span-8 stack" },
     panel("Forecast Map", el("div", {}, el("div", { class: "map-wrap" }, mapNode, tip),
       el("div", { class: "colorbar" }, el("span", {}, "log₁₀ rate per cell"), cbLo, cb, cbHi, note)), { flush: true }),
-    timeNode ? panel("Observed and Forecast Number of Events", timeNode, { tight: true, sub: "Per day, square-root scale. Lines: forecast mean, shaded: 95% range of the chosen model. Click a model in the legend to compare." }) : null,
+    timeNode ? panel("Observed and Forecast Number of Events", timeNode, { tight: true, sub: "Square-root scale" }) : null,
     mags.length > 1 ? panel("Expected N(≥M) per Model", totalsNode, { tight: true }) : null);
   root.append(left, right);
 
@@ -258,8 +259,9 @@ export async function render(root, ctx) {
     });
   }
 
-  // observed events per window (bars) against the forecast number of every model (95% upper bound,
-  // the selected model also with its median), over the range picked in the time bar
+  // observed events per window (bars) against the forecast mean of every model and the 95% range of
+  // the chosen one, over the range picked in the time bar: from the number test over the whole
+  // magnitude range, else from the exported forecast totals (Poisson)
   let timeKey = null;
   function drawTime() {
     if (!timeChart) return;
@@ -280,27 +282,32 @@ export async function render(root, ctx) {
         for (const i of catalog.w[j]) if (i >= span[0] && i <= span[1]) obs[i - a]++;
       }
     }
-    const q = (x, i) => (full && ntest ? ntest[`${x.id}:${windows[i].id}`] : null);
-    const mean = (r) => (r && r.dist_q ? r.dist_mean ?? r.dist_q[3] : null);
+    const nf = (x, i) => {
+      const f = full && ntest ? forecastNumber(ntest[`${x.id}:${windows[i].id}`]) : null;
+      const t = !f && x.totals && x.totals[windows[i].id];
+      if (!t) return f;
+      const lam = t[state.k] - (top() ? 0 : t[state.k1 + 1] || 0), [lo, hi] = poissonQuantiles(lam, [0.025, 0.975]);
+      return { mean: lam, lo, hi };
+    };
+    const fm = m.models.map((x) => idx.map((i) => nf(x, i))), fs = fm[m.models.indexOf(mod)];
     const band = `${mod.name}, 95% range`, col = seriesColor(m.models.indexOf(mod));
     const series = m.models.map((x, j) => ({
       name: x.name, type: "line", symbol: "none", sampling: "average", silent: true, z: x.id === mod.id ? 5 : 3,
       lineStyle: { width: x.id === mod.id ? 1.8 : 1, color: seriesColor(j), opacity: x.id === mod.id ? 1 : 0.6 },
       itemStyle: { color: seriesColor(j) },
-      data: idx.map((i) => { const v = mean(q(x, i)); return v === null ? null : sq(v); }),
+      data: fm[j].map((f) => (f ? sq(f.mean) : null)),
     }));
     series.push(
       { type: "line", stack: "band", sampling: "max", symbol: "none", silent: true, z: 1, lineStyle: { opacity: 0 },
-        data: idx.map((i) => { const r = q(mod, i); return r && r.dist_q ? sq(r.dist_q[0]) : null; }) },
+        data: fs.map((f) => (f ? sq(f.lo) : null)) },
       { name: band, type: "line", stack: "band", sampling: "max", symbol: "none", silent: true, z: 1, lineStyle: { opacity: 0 },
         areaStyle: { color: col, opacity: 0.15 }, itemStyle: { color: col, opacity: 0.3 },
-        data: idx.map((i) => { const r = q(mod, i); return r && r.dist_q ? sq(r.dist_q[6]) - sq(r.dist_q[0]) : null; }) },
+        data: fs.map((f) => (f ? sq(f.hi) - sq(f.lo) : null)) },
       { id: "obs", name: "Observed", type: "bar", barMinWidth: 1, barCategoryGap: "10%", z: 6,
         data: obs.map(sq), itemStyle: { color: css("--accent") },
         markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: css("--bad"), width: 2, type: "solid" }, data: cursor } },
     );
-    const topv = Math.max(1, ...obs, ...m.models.flatMap((x) => idx.map((i) => mean(q(x, i)) || 0)),
-      ...idx.map((i) => { const r = q(mod, i); return r && r.dist_q ? r.dist_q[6] : 0; }));
+    const topv = Math.max(1, ...obs, ...fm.flat().map((f) => (f ? f.mean : 0)), ...fs.map((f) => (f ? f.hi : 0)));
     const ticks = [0, 1, 2, 5, 10, 20, 50, 100, 200, 500].filter((t) => t <= topv * 1.1);
     timeChart.setOption({
       ...c,
@@ -309,11 +316,11 @@ export async function render(root, ctx) {
         selected: Object.fromEntries(m.models.map((x) => [x.name, x.id === mod.id])) },
       grid: { ...c.grid, left: 48, right: 20, top: 48, bottom: 40 },
       tooltip: { ...c.tooltip, trigger: "axis", formatter: (ps) => {
-        const i = ps[0].dataIndex + a, r = q(mod, i);
-        return `${windows[i].label}<br>`
+        const f = fs[ps[0].dataIndex];
+        return `${windows[ps[0].dataIndex + a].label}<br>`
           + ps.filter((p) => p.seriesName && p.seriesName !== band && p.value !== null && p.value !== undefined)
             .map((p) => `${p.marker}${p.seriesName}${p.seriesName === "Observed" ? "" : ", mean"}: ${fmt.num(p.value * p.value, p.seriesName === "Observed" ? 0 : 1)}`).join("<br>")
-          + (r && r.dist_q ? `<br>${band}: ${fmt.num(r.dist_q[0], 0)}–${fmt.num(r.dist_q[6], 0)}` : "");
+          + (f ? `<br>${band}: ${fmt.num(f.lo, 0)}–${fmt.num(f.hi, 0)}` : "");
       } },
       xAxis: { type: "category", data: idx.map((i) => windows[i].start.slice(0, 10)), ...axis() },
       yAxis: { type: "value", min: 0, max: sq(topv * 1.1), splitLine: { show: false }, ...axis(),

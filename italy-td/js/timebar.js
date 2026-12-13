@@ -1,15 +1,16 @@
-import { el, css, getJSON, select, seg, fmt } from "./util.js";
+import { el, css, getJSON, select, seg, fmt, forecastNumber } from "./util.js";
 import { makeChart, chrome, axis } from "./charts.js";
 
-// shared window and model for all pages of a time-dependent experiment: a strip of the
-// observed number of events per day against the chosen model's forecast mean and 95% range,
-// and steppers over days and event days
+// shared window and model for all pages of a time-dependent experiment: observed events per
+// window against the chosen model's forecast mean and 95% range, with steppers over windows
 export async function timebar(host, ctx, onPick) {
   const m = ctx.manifest, windows = m.time_windows;
   if (windows.length < 2 || !m.catalog || !m.catalog.file) return null;
   const cat = (await getJSON(m.catalog.file)).testing;
   const counts = windows.map(() => 0), mmax = windows.map(() => 0);
   cat.w.forEach((ws, k) => ws.forEach((i) => { counts[i]++; mmax[i] = Math.max(mmax[i], cat.mag[k]); }));
+  const daily = windows.every((w) => Date.parse(w.end) - Date.parse(w.start) === 864e5);
+  const unit = daily ? "Events per day" : "Events per window";
   const evIdx = counts.map((n, i) => (n ? i : -1)).filter((i) => i >= 0);
   // land on the day of the largest event
   if (!ctx.win && evIdx.length) ctx.win = windows[evIdx.reduce((a, i) => (mmax[i] > mmax[a] ? i : a))].id;
@@ -110,7 +111,7 @@ export async function timebar(host, ctx, onPick) {
       grid: { left: 36, right: 12, top: 28, bottom: 22 },
       legend: { top: 0, right: 8, itemWidth: 14, itemHeight: 8, itemGap: 12, selectedMode: false,
         textStyle: { color: c.legend.textStyle.color, fontSize: 10.5 },
-        data: [{ name: "Events per day", icon: "rect" }, { name: "M5.5+", icon: "rect" },
+        data: [{ name: unit, icon: "rect" }, { name: "M5.5+", icon: "rect" },
           ...(q ? [{ name: "Forecast mean", icon: "path://M0,0L0,0M0,3.4h14v1.6h-14zM0,8L0,8" }, { name: "95% range", icon: "rect" }] : [])] },
       tooltip: { ...c.tooltip, trigger: "axis", axisPointer: { type: "line", lineStyle: { color: css("--line-2") } }, formatter: (p) => {
         const i = p[0].dataIndex + a, d = q && q[i];
@@ -123,7 +124,7 @@ export async function timebar(host, ctx, onPick) {
         axisLabel: { ...axis().axisLabel, fontSize: 10, customValues: ticks.map(sq), formatter: (v) => fmt.num(v * v, 0) },
         axisTick: { show: true, customValues: ticks.map(sq) } },
       series: [
-        { id: "obs", name: "Events per day", type: "bar", itemStyle: { color: acc }, data: cut(counts).map((n, i) => ({ value: sq(n), itemStyle: { color: mmax[i + a] >= 5.5 ? css("--ink") : acc } })),
+        { id: "obs", name: unit, type: "bar", itemStyle: { color: acc }, data: cut(counts).map((n, i) => ({ value: sq(n), itemStyle: { color: mmax[i + a] >= 5.5 ? css("--ink") : acc } })),
           barMinWidth: 1, barCategoryGap: "10%", z: 2, markLine: {
             silent: true, symbol: "none", label: { show: false }, lineStyle: { color: red, width: 2, type: "solid", opacity: 0.9 }, data: [] } },
         { name: "M5.5+", type: "scatter", data: [], itemStyle: { color: css("--ink") }, silent: true },
@@ -175,9 +176,8 @@ export async function timebar(host, ctx, onPick) {
   if (nTest && m.results && m.results.index) {
     getJSON(m.results.index).then((index) => {
       for (const r of index) {
-        if (r.test !== nTest.id || !r.dist_q) continue;
-        const d = r.dist_q;
-        (nq[r.model] ||= windows.map(() => null))[wIdx[r.window]] = { lo: d[0], hi: d[6], mean: r.dist_mean ?? d[3] };
+        const f = r.test === nTest.id && forecastNumber(r);
+        if (f) (nq[r.model] ||= windows.map(() => null))[wIdx[r.window]] = f;
       }
       draw();
       sync();
