@@ -4,6 +4,7 @@ import {
 } from "../util.js";
 import { makeChart, disposeChart, chartNode, chrome, axis, windowPicker } from "../charts.js";
 import { GridLayer, drawColorbar } from "../gridlayer.js";
+import { sideOf, verdict } from "./results.js";
 
 let map = null, chart = null, timeChart = null, picker = null;
 
@@ -44,7 +45,7 @@ export async function render(root, ctx) {
   const first = models.find((x) => x.id === p.model) || models[0];
   const win = p.win || ctx.win;
   const state = {
-    model: first.id, win: first.forecasts[win] ? win : Object.keys(first.forecasts)[0],
+    model: first.id, win: first.forecasts[win] || windows.some((w) => w.id === win) ? win : Object.keys(first.forecasts)[0],
     k: 0, k1: Math.max(0, mags.length - 1), range: null, lock: false, events: true,
   };
   const model = () => m.models.find((x) => x.id === state.model);
@@ -76,10 +77,12 @@ export async function render(root, ctx) {
   const reset = el("button", { class: "btn small", onclick: () => { state.range = null; draw(); } }, "Reset scale");
   const summary = el("div", { class: "readout", "aria-live": "polite" });
   const details = el("dl", { class: "props" });
+  const verdictBox = el("div", { class: "table-scroll" });
 
   const left = el("div", { class: "span-4 stack" },
     panel("Forecast", el("div", {},
-      el("div", { class: "group" }, field("Model", modelSel), field("Time window", winStep)),
+      el("div", { class: "group" }, document.documentElement.hasAttribute("data-timebar") ? null : field("Model", modelSel),
+        field("Time window", winStep)),
       el("div", { class: "group" },
         field("Magnitude range", magCtl),
         field("Colour scale, log₁₀ rate per cell", scaleCtl),
@@ -87,6 +90,7 @@ export async function render(root, ctx) {
       m.catalog
         ? el("div", { class: "group" }, checkbox("Observed events", true, (v) => { state.events = v; drawEvents(); })) : null,
       el("div", { class: "group" }, summary)), { class: "rail" }),
+    m.results && m.results.index ? panel("This Window", verdictBox, { flush: true, sub: "Test results at α = 0.05" }) : null,
     panel("Forecast Details", details));
 
   const mapNode = el("div", { class: "map", role: "region", "aria-label": "Forecast map" });
@@ -128,6 +132,37 @@ export async function render(root, ctx) {
       for (const x of index) if (x.test === nt.id) ntest[`${x.model}:${x.window}`] = x;
       drawTime();
     });
+  }
+
+  // test verdicts of every model in the shown window, next to the map
+  let recs = null, sm = null;
+  if (m.results && m.results.index) {
+    Promise.all([getJSON(m.results.index), m.summary ? getJSON(m.summary).catch(() => null) : null]).then(([index, s]) => {
+      recs = {};
+      for (const x of index) recs[`${x.model}:${x.window}:${x.test}`] = x;
+      sm = s;
+      drawVerdicts();
+    });
+  }
+  const short = (t) => t.name.replace(/^(Catalog|Poisson)[_ ]/, "").replace(/[-_ ]test$/i, "");
+  function drawVerdicts() {
+    if (!recs) return;
+    const tests = m.tests.filter((t) => t.type === "consistency");
+    const ig = sm && sm.series && sm.series.ig_ll;
+    const head = el("tr", {}, el("th", { class: "name" }, "Model"), tests.map((t) => el("th", { title: t.name }, short(t))),
+      ig ? el("th", { title: `Cumulative information gain vs ${sm.ref} up to this window` }, "IG") : null);
+    const rows = m.models.map((x) => {
+      const cells = tests.map((t) => {
+        const r = recs[`${x.id}:${state.win}:${t.id}`], ok = r ? verdict(r, 0.05, sideOf(t)) : null;
+        const label = ok === null ? "Not evaluated" : ok ? "Consistent" : "Inconsistent";
+        return el("td", {}, el("span", { class: "vdot " + (ok === null ? "na" : ok ? "pass" : "fail"), title: `${t.name}: ${label}` }));
+      });
+      const v = ig && ig[x.name] ? ig[x.name][wi()] : null;
+      return el("tr", { class: x.id === state.model ? "on" : "" },
+        el("td", { class: "name" }, el("button", { class: "lnk", onclick: () => { state.model = x.id; modelSel.value = x.id; refresh(); } }, x.name)),
+        cells, ig ? el("td", { class: "ig" }, x.name === sm.ref ? "ref" : v === null ? "–" : fmt.num(v, 1)) : null);
+    });
+    verdictBox.replaceChildren(el("table", { class: "verdicts" }, el("thead", {}, head), el("tbody", {}, rows)));
   }
 
   function applyRange() {
@@ -228,9 +263,14 @@ export async function render(root, ctx) {
   function drawTime() {
     if (!timeChart) return;
     const c = chrome(), k = state.k, k1 = state.k1;
+    // without an exported forecast, the expected number comes from the N-test of that window
     const expected = (mod, w) => {
       const t = mod.totals && mod.totals[w.id];
-      return t ? t[k] - (top() ? 0 : t[k1 + 1] || 0) : null;
+      if (t) return t[k] - (top() ? 0 : t[k1 + 1] || 0);
+      const rec = k === 0 && top() && ntest && ntest[`${mod.id}:${w.id}`];
+      if (!rec || rec.status === "not-valid") return null;
+      if (rec.dist && rec.dist.type === "poisson") return rec.dist.params[0];
+      return rec.dist_mean ?? (rec.dist_q ? rec.dist_q[3] : null);
     };
     const observed = windows.map((w, i) => {
       if (!catalog) return null;
@@ -250,7 +290,7 @@ export async function render(root, ctx) {
     const color = seriesColor(m.models.indexOf(mod));
     const series = m.models.map((x, i) => ({
       name: x.name, type: "line", symbol: "none", z: x.id === mod.id ? 5 : 3,
-      lineStyle: { width: x.id === mod.id ? 2.5 : 1.2, color: seriesColor(i), opacity: x.id === mod.id ? 1 : 0.6 },
+      lineStyle: { width: x.id === mod.id ? 2.5 : 1.2, color: seriesColor(i), opacity: x.id === mod.id ? 1 : 0.35 },
       itemStyle: { color: seriesColor(i) },
       data: windows.map((w) => pos(expected(x, w))),
     }));
@@ -289,12 +329,18 @@ export async function render(root, ctx) {
   async function refresh() {
     ctx.win = state.win;
     keep("forecasts", { model: state.model, win: state.win });
+    drawVerdicts();
     note.textContent = "loading";
     fc = await loadForecast(model(), state.win).catch((e) => { console.error(e); return null; });
     note.textContent = "";
     if (!fc) {
       layer.setData(null);
-      summary.replaceChildren("No forecast for this model and window.");
+      const exported = !!(model().forecasts || {})[state.win];
+      const have = Object.keys(model().forecasts || {}).map((id) => windows.findIndex((w) => w.id === id)).filter((i) => i !== wi());
+      const near = exported ? undefined : have.sort((a, b) => Math.abs(a - wi()) - Math.abs(b - wi()))[0];
+      summary.replaceChildren(el("p", { style: { margin: 0 } },
+        exported ? "The forecast for this window could not be loaded." : "No forecast map was exported for this window.",
+        near !== undefined ? [" ", el("a", { href: `#/forecasts?model=${state.model}&win=${windows[near].id}` }, `Nearest: ${windows[near].label}`)] : null));
       return;
     }
     const n = fc.mags.length - 1;

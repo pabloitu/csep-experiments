@@ -1,4 +1,5 @@
 import { getJSON, el, isDark } from "./util.js";
+import { timebar } from "./timebar.js";
 
 const pages = {
   experiment: () => import("./pages/experiment.js"),
@@ -6,7 +7,8 @@ const pages = {
   forecasts: () => import("./pages/forecasts.js"),
   results: () => import("./pages/results.js"),
 };
-const ctx = { manifest: null, page: null, params: {}, win: null };
+const ctx = { manifest: null, page: null, params: {}, win: null, model: null };
+let tb = null, keepScroll = false;
 const root = document.getElementById("page");
 const html = document.documentElement;
 
@@ -45,6 +47,14 @@ async function route() {
   if (ctx.page && ctx.page.destroy) ctx.page.destroy();
   root.replaceChildren(el("div", { class: "empty" }, "Loading…"));
   ctx.params = Object.fromEntries(new URLSearchParams(query || ""));
+  if (ctx.params.win) ctx.win = ctx.params.win;
+  if (ctx.params.model) ctx.model = ctx.params.model;
+  if (tb) {
+    if (!ctx.params.win && ctx.win) ctx.params.win = ctx.win;
+    if (!ctx.params.model && ctx.model) ctx.params.model = ctx.model;
+  }
+  const y = keepScroll ? window.scrollY : 0;
+  keepScroll = false;
   ctx.page = await pages[page]();
   root.replaceChildren();
   try {
@@ -53,6 +63,8 @@ async function route() {
     console.error(err);
     root.replaceChildren(el("div", { class: "empty" }, `This page could not be built: ${err.message}`));
   }
+  if (tb) tb.sync();
+  if (y) window.scrollTo(0, y);
   postHeight();
 }
 
@@ -73,6 +85,25 @@ async function main() {
     document.getElementById("footer-logos").append(l.url ? el("a", { href: l.url, target: "_blank", rel: "noopener" }, img) : img);
   }
   if (m.grid && m.grid.file) ctx.gridPromise = getJSON(m.grid.file);
+  const td = m.experiment.exp_class === "Time-Dependent" && m.time_windows.length > 1;
+  if (td) {
+    const w = m.time_windows;
+    ctx.win = ctx.win || w[w.length - 1].id;
+    ctx.model = ctx.model || m.models[0].id;
+    tb = await timebar(document.getElementById("timebar"), ctx, () => {
+      const [name] = (location.hash.replace(/^#\/?/, "") || "experiment").split("?");
+      const q = { ...Object.fromEntries(new URLSearchParams(location.hash.split("?")[1] || "")), win: ctx.win, model: ctx.model };
+      keepScroll = true;
+      location.hash = `#/${name}?${new URLSearchParams(q)}`;
+    }).catch((e) => { console.warn("timebar", e); return null; });
+    if (tb) html.setAttribute("data-timebar", "");
+  }
+  window.addEventListener("fc-keep", (e) => {
+    const d = e.detail || {};
+    if (d.win) ctx.win = d.win;
+    if (d.model) ctx.model = d.model;
+    if (tb) tb.sync();
+  });
   window.addEventListener("hashchange", route);
   route();
 }

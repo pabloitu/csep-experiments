@@ -245,10 +245,20 @@ export async function render(root, ctx) {
   const c = m.catalog && m.catalog.file ? (await getJSON(m.catalog.file).catch(() => null))?.testing : null;
   if (!c || !map) return;
   const canvas = L.canvas({ padding: 0.3 }), m0 = r.mag_min ?? Math.min(...c.mag);
+  const wi = m.time_windows.length > 1 ? m.time_windows.findIndex((w) => w.id === ctx.win) : -1;
+  const day = [];
   for (let i = 0; i < c.n; i++) {
+    const on = wi >= 0 && c.w[i].includes(wi);
+    if (on) { day.push(i); continue; }
     L.circleMarker([c.lat[i], c.lon[i]], {
       renderer: canvas, interactive: false, radius: 3 + Math.max(0, c.mag[i] - m0) * 2.2,
-      color: css("--surface"), weight: 1, fillColor: css("--ink"), fillOpacity: 0.85,
+      color: css("--surface"), weight: 1, fillColor: css("--ink"), fillOpacity: wi >= 0 ? 0.25 : 0.85,
+    }).addTo(map);
+  }
+  for (const i of day) {
+    L.circleMarker([c.lat[i], c.lon[i]], {
+      renderer: canvas, interactive: false, radius: 4 + Math.max(0, c.mag[i] - m0) * 2.6,
+      color: css("--ink"), weight: 1.5, fillColor: css("--accent"), fillOpacity: 0.95,
     }).addTo(map);
   }
 }

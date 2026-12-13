@@ -54,7 +54,7 @@ export async function render(root, ctx) {
   const win = windows.find((w) => w.id === (p.win || ctx.win));
   const state = {
     kind: ["both", "input", "testing"].includes(p.kind) && (cats.input || p.kind === "testing") ? p.kind
-      : cats.input ? "both" : "testing",
+      : cats.input && !document.documentElement.hasAttribute("data-timebar") ? "both" : "testing",
     win: win && p.win ? win.i : null,
     mag: [magLo, magHi],
   };
@@ -124,12 +124,23 @@ export async function render(root, ctx) {
   function drawMap(sel) {
     markers.clearLayers();
     marker.clear();
+    if (state.win !== null && kinds().includes("testing")) {
+      const c = cats.testing, canvas = L.canvas({ padding: 0.3 });
+      for (let i = 0; i < c.n; i++) {
+        if (c.w[i].includes(state.win)) continue;
+        markers.addLayer(L.circleMarker([c.lat[i], c.lon[i]], {
+          renderer: canvas, interactive: false, radius: 2 + Math.max(0, c.mag[i] - 4) * 1.5, stroke: false,
+          fillColor: css("--ink-3"), fillOpacity: 0.25,
+        }));
+      }
+    }
     for (const k of kinds()) {
       const c = cats[k], canvas = L.canvas({ padding: 0.3 }), testing = k === "testing";
       const items = sel.filter((x) => x.k === k).sort((a, b) => c.mag[a.i] - c.mag[b.i]);
       for (const { i } of items) {
         const mk = L.circleMarker([c.lat[i], c.lon[i]], {
-          renderer: canvas, radius: radius(c.mag[i]), color: css("--surface"), weight: testing ? 1 : 0.6,
+          renderer: canvas, radius: radius(c.mag[i]) + (testing && state.win !== null ? 1 : 0),
+          color: testing && state.win !== null ? css("--ink") : css("--surface"), weight: testing ? (state.win !== null ? 1.5 : 1) : 0.6,
           fillColor: color(k), fillOpacity: testing ? 0.92 : 0.7,
         });
         const wins = testing ? `<br>Window ${c.w[i].map((x) => x + 1).join(", ")}` : "";
@@ -141,7 +152,9 @@ export async function render(root, ctx) {
     }
     const ticks = [magLo, (magLo + magHi) / 2, magHi].map((v) => +v.toFixed(1));
     legend.replaceChildren(
-      ...kinds().slice().reverse().map((k) => el("span", {}, swatch(color(k), "dot"), `${LABEL[k]} catalog`)),
+      ...kinds().slice().reverse().map((k) => el("span", {}, swatch(color(k), "dot"),
+        k === "testing" && state.win !== null ? "Testing catalog, this window" : `${LABEL[k]} catalog`)),
+      state.win !== null && kinds().includes("testing") ? el("span", {}, swatch(css("--ink-3"), "dot"), "Other windows") : null,
       el("span", {}, ticks.map((t) => el("i", {
         class: "swatch dot",
         style: { width: `${2 * radius(t)}px`, height: `${2 * radius(t)}px`, background: "none", border: `1px solid ${css("--ink-2")}` },
