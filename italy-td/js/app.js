@@ -9,6 +9,7 @@ const pages = {
 };
 const ctx = { manifest: null, page: null, params: {}, win: null, model: null };
 let tb = null, keepScroll = false;
+const tbHost = el("div", { class: "panel tb-panel", "aria-label": "Time window and model" });
 const root = document.getElementById("page");
 const html = document.documentElement;
 
@@ -113,7 +114,13 @@ async function route() {
   ctx.page = v.mod;
   if (v.mod.pick && (v.win !== ctx.win || v.model !== ctx.model)) v.mod.pick(ctx.win, ctx.model);
   Object.assign(v, { win: ctx.win, model: ctx.model });
-  if (tb) tb.sync();
+  // the time bar heads the right column of the page shown
+  if (tb) {
+    const slot = v.node.querySelector(".span-8");
+    if (slot && tbHost.parentNode !== slot) slot.prepend(tbHost);
+    tbHost.hidden = !slot;
+    tb.sync();
+  }
   window.scrollTo(0, y);
   postHeight();
   if (!warmed && !embedded) {
@@ -144,7 +151,7 @@ async function main() {
     const w = m.time_windows;
     ctx.win = ctx.win || w[w.length - 1].id;
     ctx.model = ctx.model || m.models[0].id;
-    tb = await timebar(document.getElementById("timebar"), ctx, () => {
+    tb = await timebar(tbHost, ctx, () => {
       const [name] = (location.hash.replace(/^#\/?/, "") || "experiment").split("?");
       if (ctx.page && ctx.page.pick) ctx.page.pick(ctx.win, ctx.model);
       const q = { ...Object.fromEntries(new URLSearchParams(location.hash.split("?")[1] || "")), win: ctx.win, model: ctx.model };

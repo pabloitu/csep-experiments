@@ -100,7 +100,7 @@ export async function render(root, ctx) {
   const right = el("div", { class: "span-8 stack" },
     panel("Forecast Map", el("div", {}, el("div", { class: "map-wrap" }, mapNode, tip),
       el("div", { class: "colorbar" }, el("span", {}, "log₁₀ rate per cell"), cbLo, cb, cbHi, note)), { flush: true }),
-    timeNode ? panel("Observed and Forecast Number of Events", timeNode, { tight: true, sub: "Lines: 95% upper bound, dashed: median. Click a model in the legend to compare. Follows the time bar range." }) : null,
+    timeNode ? panel("Observed and Forecast Number of Events", timeNode, { tight: true, sub: "Per day, square-root scale. Lines: 95% upper bound, dashed: median. Click a model in the legend to compare." }) : null,
     mags.length > 1 ? panel("Expected N(≥M) per Model", totalsNode, { tight: true }) : null);
   root.append(left, right);
 
@@ -308,7 +308,7 @@ export async function render(root, ctx) {
         + ps.filter((p) => p.value !== null && p.value !== undefined)
           .map((p) => `${p.marker}${p.seriesName}${p.seriesName === "Observed" || p.seriesName.endsWith("median") ? "" : ", 95% upper"}: ${fmt.num(p.value * p.value, 0)}`).join("<br>") },
       xAxis: { type: "category", data: idx.map((i) => windows[i].start.slice(0, 10)), ...axis() },
-      yAxis: { type: "value", name: "Events (√ scale)", min: 0, max: sq(topv * 1.1), splitLine: { show: false }, ...axis(),
+      yAxis: { type: "value", min: 0, max: sq(topv * 1.1), splitLine: { show: false }, ...axis(),
         axisLabel: { ...axis().axisLabel, customValues: ticks.map(sq), formatter: (v) => fmt.num(v * v, 0) },
         axisTick: { show: true, customValues: ticks.map(sq) } },
       series,
